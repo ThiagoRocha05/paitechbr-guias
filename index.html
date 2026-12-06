@@ -1,149 +1,52 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Falha crítica no PHP: guia aprofundado | Pai Tech BR</title>
-<meta name="description" content="O que aconteceu, quem corre risco, como descobrir a versão do PHP do seu site e o que fazer hoje. Guia do Pai Tech BR.">
-<meta property="og:title" content="Falha crítica no PHP: guia aprofundado | Pai Tech BR">
-<meta property="og:description" content="Passo a passo simples para saber se o seu site está exposto e o que fazer hoje.">
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guias do Pai Tech BR | @paitechbr</title>
+<meta name="description" content="Guias passo a passo do Pai Tech BR, para você fazer sozinho, sem complicação. Comece pelo PhoneBox e pela falha crítica no PHP.">
+<meta property="og:title" content="Guias do Pai Tech BR | @paitechbr">
+<meta property="og:description" content="Passo a passo simples, para todo mundo conseguir fazer sozinho.">
 <meta property="og:image" content="assets/logo.png">
 <link rel="icon" href="assets/logo.png">
-<style>
-:root{--bg:#0A1330;--card:#101C46;--lime:#8CD321;--cyan:#29C5F6;--red:#FF5A50;--txt:#EAF2FF;--mut:#9FB4D9}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);background-image:linear-gradient(rgba(41,197,246,.05) 2px,transparent 2px),linear-gradient(90deg,rgba(41,197,246,.05) 2px,transparent 2px);background-size:40px 40px;color:var(--txt);font:18px/1.65 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-header{max-width:820px;margin:0 auto;padding:28px 20px 0;display:flex;align-items:center;gap:16px}
-header img{width:64px;height:64px;border-radius:50%;box-shadow:0 0 0 3px var(--lime)}
-header b{font-size:20px}header span{color:var(--mut);display:block;font-size:14px}
-main{max-width:820px;margin:0 auto;padding:12px 20px 80px}
-h1{font-size:clamp(32px,6vw,52px);line-height:1.08;margin:28px 0 8px;letter-spacing:-.5px}
-h1 em{color:var(--lime);font-style:normal}
-h2{font-size:28px;margin:48px 0 12px;padding-top:12px;border-top:3px solid var(--lime)}
-.meta{color:var(--mut);font-size:15px}
-a{color:var(--cyan)}
-p,li{margin:.6em 0}
-code{background:#16255a;padding:2px 7px;border-radius:5px;font-size:.92em;color:#d6f0ff}
-table{width:100%;border-collapse:collapse;margin:18px 0;font-size:16px}
-th{background:var(--lime);color:var(--bg);text-align:left;padding:10px 12px}
-td{background:var(--card);padding:10px 12px;border-bottom:3px solid var(--bg);vertical-align:top}
-.tl{background:var(--card);border-left:5px solid var(--lime);padding:6px 18px;margin:18px 0;border-radius:0 8px 8px 0}
-.alert{background:#3a0f1c;border-left:5px solid var(--red);padding:10px 18px;border-radius:0 8px 8px 0;margin:18px 0}
-footer{max-width:820px;margin:0 auto;padding:0 20px 50px;color:var(--mut);font-size:14px}
-@media(max-width:560px){body{font-size:17px}table{font-size:14px}}
-</style></head><body>
-<header><img src="assets/logo.png" alt="Pai Tech BR"><div><b>@paitechbr</b><span>Pai Tech BR · alertas de tecnologia sem complicação</span></div></header>
-<main>
-<h1>Falha crítica no <em>PHP</em>: guia aprofundado</h1>
-<p class="meta">Atualizado em 22/10/2026. Cheque os avisos oficiais antes de publicar números novos, porque o cenário muda rápido.</p>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="site">
+  <img class="logo" src="assets/logo.png" alt="Logo do Pai Tech BR">
+  <div><b>@paitechbr</b><span>Pai Tech BR · IA e Direito</span></div>
+</header>
+<main id="conteudo">
+  <h1>Guias do <em>Pai Tech BR</em></h1>
+  <p>Os posts do @paitechbr viram guias aqui. Passo a passo, clique a clique, com calma, para você fazer sozinho, mesmo sem saber nada do assunto. Cada guia diz o que você vai conseguir, quanto tempo leva e o que você precisa ter em mãos antes de começar.</p>
 
-<h2>O que aconteceu</h2>
-<p>Em 21 de outubro de 2026, o time do PHP publicou as versões 8.5.12, 8.4.27, 8.3.36 e 8.2.35 para corrigir duas falhas críticas, CVE-2026-109618 e CVE-2026-109619. Ambas têm nota 9,2 de 10 (CVSS 4.0) e permitem que um invasor execute código no servidor sem autenticação.</p>
-<table><tr><th>Quando</th><th>O que se sabe</th></tr>
-<tr><td>20/10</td><td>O projeto PHP anuncia que haverá uma versão de segurança com duas falhas críticas (<a href="https://cert.europa.eu/publications/security-advisories/2026-018/" rel="noopener">CERT-EU</a>).</td></tr>
-<tr><td>21/10, cerca de 13:30 UTC (10:30 em Brasília)</td><td>As versões corrigidas são publicadas, um pouco antes do horário anunciado de 14:00 UTC (<a href="https://mysites.guru/blog/php-critical-security-release-joomla-wordpress/" rel="noopener">mysites.guru</a>).</td></tr>
-<tr><td>21/10</td><td>Detalhes técnicos passam a ser discutidos publicamente e as primeiras provas de conceito começam a circular, o que aumenta a chance de ataques reais (<a href="https://cert.europa.eu/publications/security-advisories/2026-018/" rel="noopener">CERT-EU</a>).</td></tr>
-<tr><td>21/10</td><td>A imprensa técnica já relata tentativas de exploração (<a href="https://thehackernews.com/2026/10/php-issues-emergency-patches-for-two.html" rel="noopener">The Hacker News</a>).</td></tr>
-<tr><td>21/10</td><td>Distribuições Linux e fornecedores já tinham recebido os patches antes e lançaram pacotes corrigidos, como o Debian (DSA-6574-1) (<a href="https://linuxiac.com/critical-php-vulnerabilities-allow-remote-code-execution/" rel="noopener">Linuxiac</a>).</td></tr></table>
+  <h2>Todos os guias</h2>
 
-<h2>Como as falhas funcionam</h2>
-<p><b>Para leigos.</b> O PHP é o programa que lê o código de um site e monta a página que você vê. WordPress, Joomla e Drupal rodam em cima dele. A falha está nesse programa, não no seu site. Por isso, mesmo um site bem feito, com senha forte e plugins em dia, fica exposto enquanto o PHP do servidor estiver desatualizado. Até uma página simples pode ser atacada (<a href="https://thehackernews.com/2026/10/php-issues-emergency-patches-for-two.html" rel="noopener">The Hacker News</a>).</p>
-<p><b>Com mais detalhe.</b> As duas falhas são de gerenciamento de memória (<a href="https://www.phoronix.com/news/PHP-New-Critical-CVEs-October" rel="noopener">Phoronix</a>):</p>
-<ul><li>A primeira acontece quando o PHP fica sem memória e o tratamento desse erro corrompe a memória interna, o que abre caminho para execução de código.</li>
-<li>A segunda acontece quando um estado global continua em uso depois de a memória que o sustentava ter sido liberada.</li></ul>
-<p>O aviso oficial do PHP diz que a execução remota sem autenticação foi validada por HTTP no Apache com mod_php, usando limites padrão de entrada e memória. Esse é o cenário de maior risco, porque o ataque pode ocorrer antes de qualquer código do site rodar (<a href="https://linuxiac.com/critical-php-vulnerabilities-allow-remote-code-execution/" rel="noopener">Linuxiac</a>, <a href="https://www.greenbone.net/en/blog/php2shell-remote-code-execution-cve-2026-109618-cve-2026-109619/" rel="noopener">Greenbone</a>). Um dos caminhos de ataque, pelo recurso de progresso de upload de sessão, foi validado tanto no mod_php quanto no PHP-FPM (<a href="https://mysites.guru/blog/php-critical-security-release-joomla-wordpress/" rel="noopener">mysites.guru</a>).</p>
-<p>Há ainda um risco de vazamento: um invasor pode ler memória do processo PHP, que pode conter senhas, tokens, chaves de API e certificados de outras requisições, mesmo sem executar código (<a href="https://thehackernews.com/2026/10/php-issues-emergency-patches-for-two.html" rel="noopener">The Hacker News</a>).</p>
+  <a class="cartao-guia" href="guias/phonebox.html">
+    <span class="tag">Novo</span>
+    <h2>Seu celular velho virou um painel de mesa do PC</h2>
+    <p>Guia completo do PhoneBox: transforme um Android parado na gaveta num painel com as informações do PC, a música e botões de toque. Grátis, com código aberto.</p>
+    <p class="meta">Tempo: cerca de 30 minutos · Nível: fácil, para qualquer pessoa</p>
+  </a>
 
-<h2>Quem corre risco</h2>
-<p>Todo servidor com PHP que atende páginas web e esteja abaixo das versões corrigidas. O aviso do PHP cita PHP-FPM, Apache com mod_php, php-cgi, FrankenPHP e LiteSpeed (<a href="https://thehackernews.com/2026/10/php-issues-emergency-patches-for-two.html" rel="noopener">The Hacker News</a>).</p>
-<table><tr><th>Situação</th><th>Risco</th><th>Observação</th></tr>
-<tr><td>Site ou loja em WordPress, Joomla ou Drupal com PHP 8.2 a 8.5 abaixo da versão corrigida</td><td>Alto</td><td>Atualizar o CMS e os plugins não corrige o problema.</td></tr>
-<tr><td>Hospedagem compartilhada</td><td>Depende do provedor</td><td>Quem atualiza é a hospedagem. Peça confirmação por escrito.</td></tr>
-<tr><td>Servidor próprio ou VPS</td><td>Alto até atualizar</td><td>A atualização é sua responsabilidade.</td></tr>
-<tr><td>PHP 8.1 ou anterior</td><td>Alto</td><td>Sem suporte do projeto PHP. Só há correção se um fornecedor, como o seu sistema operacional, fizer backport (<a href="https://cert.europa.eu/publications/security-advisories/2026-018/" rel="noopener">CERT-EU</a>).</td></tr>
-<tr><td>Plataformas gerenciadas</td><td>Em geral já tratado</td><td>O Laravel Cloud, por exemplo, atualizou os apps em produção sem redeploy; o Forge exige atualização manual (<a href="https://laravel-news.com/php-critical-rce-security-releases" rel="noopener">Laravel News</a>).</td></tr></table>
+  <a class="cartao-guia" href="guias/falha-php.html">
+    <span class="tag">Segurança</span>
+    <h2>Falha crítica no PHP: guia aprofundado</h2>
+    <p>O que aconteceu, quem corre risco, como descobrir a versão do PHP do seu site e o que fazer hoje.</p>
+    <p class="meta">Atualizado em 22/10/2026 · Nível: do dono de site ao administrador de servidor</p>
+  </a>
 
-<h2>Como descobrir a versão do PHP do seu site</h2>
-<p>O caminho mais rápido depende de onde o site está hospedado. Os nomes de menu variam entre provedores, então procure por termos parecidos.</p>
-<ol>
-<li><b>Painel da hospedagem.</b> Procure por Versão do PHP, Select PHP Version ou MultiPHP Manager. A versão em uso aparece ali, e muitos painéis permitem trocar.</li>
-<li><b>WordPress.</b> No painel, abra Ferramentas, depois Saúde do site, aba Informações, e a seção Servidor. A linha PHP version mostra o número.</li>
-<li><b>Quem administra o servidor.</b> Em linha de comando, o comando <code>php -v</code> mostra a versão do PHP da linha de comando. Em servidores web, confirme também a versão que o Apache ou o PHP-FPM usa, porque ela pode ser diferente.</li>
-<li><b>Suporte da hospedagem.</b> Se nada disso funcionar, envie a mensagem pronta do carrossel e peça a versão por escrito.</li></ol>
-<p><b>Caminhos mais comuns nos painéis.</b> Os nomes abaixo são os mais usados, mas mudam entre provedores e versões do painel, então trate como pista e não como roteiro exato:</p>
-<ul>
-<li><b>cPanel:</b> procure por Select PHP Version (ou MultiPHP Manager) na área de software.</li>
-<li><b>Plesk:</b> abra o domínio e entre em PHP Settings.</li>
-<li><b>hPanel (Hostinger):</b> na área Avançado, procure Configuração do PHP.</li>
-<li><b>Painéis de outras hospedagens:</b> busque no próprio painel por PHP, Versão do PHP ou Configurações do PHP. Se o painel tiver campo de pesquisa, digite PHP.</li>
-<li><b>WordPress, sem acesso ao painel:</b> Ferramentas, Saúde do site, aba Informações, seção Servidor.</li>
-<li><b>Arquivo de teste (só se souber o que está fazendo):</b> um arquivo com a função phpinfo() mostra a versão, mas expõe muitos detalhes do servidor. Apague-o logo depois e nunca o deixe publicado.</li></ul>
-<p>Se nenhum desses caminhos existir no seu painel, o suporte da hospedagem responde com a mensagem pronta do carrossel.</p>
-<p><b>Como interpretar o número.</b> Compare com a linha da sua versão: 8.5 precisa estar em 8.5.12 ou mais, 8.4 em 8.4.27 ou mais, 8.3 em 8.3.36 ou mais, e 8.2 em 8.2.35 ou mais.</p>
-<div class="alert"><b>Cuidado.</b> Algumas distribuições Linux corrigem o problema sem mudar o número principal da versão, porque aplicam o patch na versão que já usam, o chamado backport. O Debian, por exemplo, publicou pacotes como 8.4.27-1~deb13u1 e 8.2.35-1~deb12u1 (<a href="https://linuxiac.com/critical-php-vulnerabilities-allow-remote-code-execution/" rel="noopener">Linuxiac</a>). Se o número parecer antigo, confirme com o fornecedor antes de concluir que o site está vulnerável.</div>
+  <div class="cartao-guia em-breve" aria-label="Guia em breve">
+    <span class="tag">Em breve</span>
+    <h2>Próximos guias</h2>
+    <p>Os próximos posts do @paitechbr viram guias aqui. Tem um assunto que você quer ver explicado passo a passo? Manda no Instagram, no @paitechbr.</p>
+  </div>
 
-<h2>O que fazer, por perfil</h2>
-<p>O projeto PHP afirma que não há mitigação completa e que atualizar é a única escolha segura (<a href="https://github.com/php/php-src/releases/tag/php-8.5.12" rel="noopener">PHP 8.5.12</a>). Tudo abaixo é para chegar a essa atualização ou para reduzir o risco até ela.</p>
-<p><b>Dono de site em hospedagem compartilhada</b></p>
-<ul><li>Envie hoje a mensagem pronta do carrossel ao suporte e peça a versão do PHP por escrito.</li>
-<li>Se a hospedagem permitir, troque a versão do PHP no painel por uma corrigida e teste o site.</li>
-<li>Se não houver previsão de correção, avalie tirar o site do ar até que haja uma correção, porque, segundo a Universidade de Toronto, não há mitigação totalmente eficaz além de atualizar ou tirar o sistema do ar. Isso é uma decisão de negócio, pese o impacto.</li></ul>
-<p><b>Quem administra servidor ou VPS</b></p>
-<ul><li>Priorize os sistemas expostos à internet e atualize para 8.5.12, 8.4.27, 8.3.36 ou 8.2.35, ou para o pacote corrigido da sua distribuição. Depois siga para os sistemas internos (<a href="https://security.utoronto.ca/advisories/security-advisory-critical-unauthenticated-rce-in-php-php2shell/" rel="noopener">Universidade de Toronto</a>).</li>
-<li>Reinicie os workers do PHP depois de atualizar. Confirme a versão realmente carregada, não só a instalada.</li>
-<li>Confira containers, imagens de produção e serviços gerenciados. Atualizar apenas o código da aplicação não resolve.</li>
-<li>O CERT-EU lista medidas temporárias, como <code>fatal_error_backtraces=0</code> no PHP 8.5 aplicado em php.ini ou no pool do FPM, com reinício dos workers. Trate isso como paliativo parcial, não como substituto da atualização (<a href="https://cert.europa.eu/publications/security-advisories/2026-018/" rel="noopener">CERT-EU</a>).</li></ul>
-<p><b>Quem usa versão antiga (8.1 ou anterior)</b></p>
-<ul><li>Não há correção oficial. Veja se o seu fornecedor ou sistema operacional publicou backport e planeje a migração.</li>
-<li>O PHP 8.2 recebe apenas correções de segurança até 31 de dezembro de 2026, então 8.4 ou 8.5 é o melhor destino (<a href="https://www.greenbone.net/en/blog/php2shell-remote-code-execution-cve-2026-109618-cve-2026-109619/" rel="noopener">Greenbone</a>).</li></ul>
-
-<h2>Como saber se o site já foi atacado</h2>
-<p>Atualizar fecha a porta, mas não desfaz uma invasão que já tenha ocorrido. Como houve tentativas de exploração logo após a divulgação, vale uma checagem rápida depois de atualizar.</p>
-<p><b>Para o dono do site</b></p>
-<ul><li>Administradores novos que você não criou. No WordPress, veja em Usuários, filtrando por Administrador.</li>
-<li>Plugins, temas ou arquivos novos que você não instalou.</li>
-<li>Páginas com conteúdo estranho, redirecionamentos para outros sites ou avisos do navegador sobre o seu endereço.</li>
-<li>Lentidão fora do normal ou e-mails enviados pelo site sem você saber.</li></ul>
-<p><b>Para quem administra o servidor</b></p>
-<ul><li>Processos do PHP ou do servidor web (php-fpm, php-cgi, httpd, apache2) abrindo shells, interpretadores ou ferramentas de download.</li>
-<li>Linhas de comando com <code>/dev/tcp/</code>, <code>fsockopen</code> ou <code>mkfifo</code> (<a href="https://security.utoronto.ca/advisories/security-advisory-critical-unauthenticated-rce-in-php-php2shell/" rel="noopener">Universidade de Toronto</a>).</li>
-<li>Se houve exposição, considere trocar senhas, chaves de API e tokens que estivessem acessíveis ao site, porque a falha também pode vazar memória do processo.</li></ul>
-<p>Se encontrar algo suspeito, não apague nada antes de guardar uma cópia dos arquivos e logs. Em casos assim, chame quem cuida da segurança do servidor ou um profissional de resposta a incidentes.</p>
-
-<h2>O que ainda não está confirmado e pontos de atenção</h2>
-<p>Nos posts e reels que circularam, algumas afirmações não apareceram nas fontes oficiais que consultei. Por isso ficaram fora do carrossel e do vídeo.</p>
-<table><tr><th>Afirmação em circulação</th><th>Situação</th></tr>
-<tr><td>O PHP estaria por trás de cerca de 70% dos sites</td><td>Circula em posts e em fontes de segunda mão. Não achei esse número no aviso oficial.</td></tr>
-<tr><td>Milhões de tentativas de exploração medidas pela Cloudflare</td><td>Vem de um post isolado atribuído ao CEO da empresa. Não consegui confirmar na fonte original.</td></tr>
-<tr><td>A descoberta teria sido feita pela Wiz Research com apoio de modelos de IA</td><td>Aparece em posts de redes sociais. Não achei confirmação nos avisos oficiais que li.</td></tr>
-<tr><td>Alerta do CTIR Gov no Brasil e sites de governos europeus tirados do ar</td><td>Aparecem em posts de redes sociais. A busca que fiz não localizou o alerta do CTIR Gov. Antes de citar, confira na página oficial do CTIR Gov.</td></tr>
-<tr><td>Atividade de grupos usando agentes de IA em ataques recentes</td><td>Não tem relação direta com estas duas falhas e não foi verificada.</td></tr></table>
-<p><b>Pontos de atenção sobre o que está confirmado</b></p>
-<ul><li>O ataque é mais fácil de validar no Apache com mod_php. Isso não significa que outras configurações estejam seguras, já que um dos caminhos foi validado também no PHP-FPM.</li>
-<li>Retirar um site do ar por precaução não prova que ele tenha sido invadido. É uma medida de contenção enquanto se atualiza.</li>
-<li>A nota 9,2 é do CVSS 4.0. Outras ferramentas podem pontuar de forma diferente.</li>
-<li>O cenário muda rápido. Confira os avisos oficiais antes de publicar números novos.</li></ul>
-
-<h2>Perguntas frequentes</h2>
-<p><b>Minha senha forte e meu plugin de segurança me protegem?</b> Não contra isto. Em determinadas configurações o ataque ocorre antes de o código do site começar a rodar, então login e plugins ficam fora da jogada.</p>
-<p><b>Atualizei o WordPress e os plugins. Estou protegido?</b> Não necessariamente. A correção está no PHP do servidor, que é outra camada.</p>
-<p><b>Meu site está em hospedagem compartilhada. Eu preciso fazer algo?</b> Sim: cobrar a confirmação do provedor e, se possível, conferir a versão no painel. Quem atualiza é a hospedagem, mas a responsabilidade pelo site continua sendo sua.</p>
-<p><b>Meu site não é em PHP. Isso me afeta?</b> A falha é do PHP. Sites feitos em outras tecnologias não são afetados por ela, embora o provedor possa ter outros sistemas em PHP.</p>
-<p><b>Usar um firewall ou a Cloudflare resolve?</b> O projeto PHP diz que não há mitigação completa. Filtros podem reduzir tentativas, mas não substituem a atualização.</p>
-<p><b>Atualizar pode quebrar o meu site?</b> É possível, por isso o ideal é atualizar dentro da mesma linha (por exemplo, de 8.3.30 para 8.3.36), que traz só correções, e testar depois. Trocar de linha, como ir do 8.2 para o 8.4, exige mais cuidado com plugins e temas.</p>
-<p><b>Preciso trocar minhas senhas?</b> Se o site esteve exposto e você não tem como garantir que não foi acessado, vale trocar chaves de API, tokens e senhas guardadas no servidor depois de atualizar.</p>
-<p><b>Posso tirar o site do ar enquanto não atualizam?</b> Pode. A Universidade de Toronto cita tirar o sistema do ar como alternativa quando não dá para atualizar de imediato. Pese o impacto no seu negócio.</p>
-
-<h2>Fontes</h2>
-<p>Todas abertas em 22/10/2026.</p>
-<ul>
-<li><a href="https://github.com/php/php-src/releases/tag/php-8.5.12" rel="noopener">PHP 8.5.12, release oficial (GitHub)</a></li>
-<li><a href="https://github.com/php/php-src/releases/tag/php-8.4.27" rel="noopener">PHP 8.4.27, release oficial (GitHub)</a></li>
-<li><a href="https://cert.europa.eu/publications/security-advisories/2026-018/" rel="noopener">CERT-EU, Security Advisory 2026-018</a></li>
-<li><a href="https://security.utoronto.ca/advisories/security-advisory-critical-unauthenticated-rce-in-php-php2shell/" rel="noopener">Universidade de Toronto, aviso de segurança sobre o PHP2Shell</a></li>
-<li><a href="https://www.greenbone.net/en/blog/php2shell-remote-code-execution-cve-2026-109618-cve-2026-109619/" rel="noopener">Greenbone, PHP2Shell</a></li>
-<li><a href="https://thehackernews.com/2026/10/php-issues-emergency-patches-for-two.html" rel="noopener">The Hacker News, patches de emergência</a></li>
-<li><a href="https://www.phoronix.com/news/PHP-New-Critical-CVEs-October" rel="noopener">Phoronix, detalhes das duas falhas</a></li>
-<li><a href="https://linuxiac.com/critical-php-vulnerabilities-allow-remote-code-execution/" rel="noopener">Linuxiac, Debian e Arch</a></li>
-<li><a href="https://mysites.guru/blog/php-critical-security-release-joomla-wordpress/" rel="noopener">mysites.guru, impacto em Joomla e WordPress</a></li>
-<li><a href="https://laravel-news.com/php-critical-rce-security-releases" rel="noopener">Laravel News, plataformas gerenciadas</a></li></ul>
+  <h2>Como usar este site</h2>
+  <p>Escolha um guia na lista. No começo de cada guia tem um resumo com o que você vai conseguir e quanto tempo leva. Siga os passos na ordem, um de cada vez. Se travar em algum passo, tem uma parte de perguntas e problemas comuns no fim de cada guia.</p>
+  <p>Todo guia cita as fontes oficiais no fim da página. Se alguma coisa mudou depois da publicação, confira a fonte oficial antes de seguir.</p>
 </main>
-<footer>Pai Tech BR (@paitechbr). Conteúdo informativo e independente, produzido a título pessoal. Não substitui orientação profissional de segurança.</footer>
-</body></html>
+<footer>Pai Tech BR (@paitechbr). Conteúdo informativo e independente, produzido a título pessoal. Não substitui orientação profissional.</footer>
+</body>
+</html>

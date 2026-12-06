@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PhoneBox: seu celular velho virou um painel de mesa do PC | Guias do Pai Tech BR</title>
+<meta name="description" content="Guia completo do PhoneBox, clique a clique: transforme um Android parado na gaveta num painel de mesa do PC, com as informações do computador, a música e botões de toque. Grátis, com código aberto.">
+<meta property="og:title" content="PhoneBox: seu celular velho virou um painel de mesa do PC">
+<meta property="og:description" content="Passo a passo para qualquer pessoa fazer sozinha, em cerca de 30 minutos.">
+<meta property="og:image" content="../assets/phonebox-hero.png">
+<link rel="icon" href="../assets/logo.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="site">
+  <img class="logo" src="../assets/logo.png" alt="Logo do Pai Tech BR">
+  <div><b>@paitechbr</b><span>Pai Tech BR · IA e Direito</span></div>
+</header>
+<nav class="breadcrumb" aria-label="Você está aqui"><a href="../index.html">← Todos os guias</a></nav>
+<main id="conteudo">
+  <h1>Seu celular velho virou um <em>painel de mesa</em> do seu PC</h1>
+  <p class="meta">Guia do post do @paitechbr de 07/12/2026. Atualizado em 06/12/2026, com as informações do repositório oficial.</p>
+
+  <section class="resumo" aria-labelledby="resumo-titulo">
+    <h2 id="resumo-titulo">Resumo: o que você vai conseguir</h2>
+    <p>Ao fim deste guia, o seu celular Android velho vai estar funcionando como um painel de mesa do seu computador. Nele você vai ver as informações do PC ao vivo, a música que está tocando e botões de toque para abrir programas, mutar o microfone e gravar no OBS.</p>
+    <ul>
+      <li><b>Tempo:</b> cerca de 30 minutos, com calma.</li>
+      <li><b>Nível:</b> fácil, para qualquer pessoa. Você só precisa saber copiar e colar um comando e tocar na tela do celular.</li>
+      <li><b>Você vai precisar de:</b> um celular Android 5 ou mais novo (o 6 ou mais novo é o recomendado), um computador com Windows, Linux ou Mac, e o celular e o computador na mesma rede Wi-Fi.</li>
+      <li><b>Custo:</b> zero. O PhoneBox é grátis, com código aberto, licença MIT.</li>
+    </ul>
+  </section>
+
+  <h2>O que é o PhoneBox</h2>
+  <p>O PhoneBox é um projeto aberto no GitHub, feito por ersinkoc, que transforma um Android velho num painel de mesa do computador. Ele junta dois programas: um aplicativo para o celular e um programinha, chamado de agente, para o computador. O painel é montado num editor visual que abre no navegador, com 155 widgets e 31 modelos prontos, e uma prévia ao vivo.</p>
+  <p>Funciona no Windows, no Linux e no Mac. Não precisa de root, não precisa criar conta e não usa nuvem. O aplicativo não está em loja nenhuma, ele só existe no repositório do projeto. O projeto tem 12,8 mil estrelas no GitHub e foi atualizado em dezembro de 2026.</p>
+
+  <figure>
+    <img src="../assets/phonebox-hero.png" alt="Três telas do painel do PhoneBox: automação, início e agenda" width="1920" height="810">
+    <figcaption>Três telas do painel: automação, início e agenda. Imagem do próprio projeto, com dados de demonstração.</figcaption>
+  </figure>
+
+  <figure>
+    <video controls preload="metadata" poster="../assets/phonebox-hero.png">
+      <source src="../assets/phonebox-tour.mp4" type="video/mp4">
+      Seu navegador não reproduz vídeos. A transcrição está logo abaixo.
+    </video>
+    <figcaption>Vídeo de demonstração do projeto, com narração em português, mostrando o painel funcionando: notificações, pedido de aprovação do Claude Code e troca de página sozinha.</figcaption>
+  </figure>
+  <details>
+    <summary>Transcrição do vídeo</summary>
+    <p>Esse é o PhoneBox. O celular velho virou painel do PC. Olha só: a hora, a música que está tocando, o processador, a memória e a rede, tudo ao vivo na tela do celular. Ele até pede para aprovar o Claude Code direto por aqui. E é de graça, com código aberto. No post, eu mostro o passo a passo para instalar.</p>
+  </details>
+
+  <h2>O que o painel mostra</h2>
+  <p>Tudo ao vivo, na tela do celular:</p>
+  <ul>
+    <li><b>PC ao vivo:</b> processador, placa de vídeo, memória, disco e rede, com gráficos.</li>
+    <li><b>Música:</b> o que está tocando, com botão de pular faixa sem abrir o PC.</li>
+    <li><b>Limite da IA:</b> quanto sobra do limite do Claude e do Codex, e aprova o Claude Code pelo celular.</li>
+    <li><b>Botões de toque:</b> tipo Stream Deck, sem comprar nada. Um toque abre um programa, muta o microfone ou começa e para a gravação no OBS.</li>
+  </ul>
+
+  <figure>
+    <img src="../assets/phonebox-painel-sistema.png" alt="Painel do PhoneBox mostrando processador, placa de vídeo, memória e rede com gráficos" width="1560" height="720">
+    <figcaption>O painel de sistema: processador, placa de vídeo, memória e rede ao vivo. Imagem do próprio projeto, com dados de demonstração.</figcaption>
+  </figure>
+
+  <figure>
+    <img src="../assets/phonebox-botoes.png" alt="Painel de botões de toque do PhoneBox" width="1560" height="720">
+    <figcaption>Os botões de toque: atalhos para programas, áudio, microfone, mídia e OBS. Imagem do próprio projeto, com dados de demonstração.</figcaption>
+  </figure>
+
+  <figure>
+    <img src="../assets/phonebox-ia.png" alt="Painel do PhoneBox mostrando o limite do Claude e de outras IAs" width="1800" height="830">
+    <figcaption>O limite das IAs de programação no painel. Imagem do próprio projeto, com dados de demonstração.</figcaption>
+  </figure>
+
+  <figure>
+    <img src="../assets/phonebox-musica.png" alt="Painel do PhoneBox mostrando a música que está tocando, com botão de pular faixa" width="1560" height="720">
+    <figcaption>A música que está tocando, com botão de pular faixa. Imagem do próprio projeto, com dados de demonstração.</figcaption>
+  </figure>
+
+  <h2>Antes de começar</h2>
+  <p>Confira esta lista antes de começar, para não travar no meio:</p>
+  <ol>
+    <li>O celular é Android 5 ou mais novo? Se for o 6 ou mais novo, melhor ainda.</li>
+    <li>O computador é Windows 10 ou 11, Linux ou Mac?</li>
+    <li>O celular e o computador estão na mesma rede Wi-Fi?</li>
+    <li>Você tem o cabo do celular por perto? Ele ajuda se você quiser ligar pelo cabo, mas não é obrigatório.</li>
+    <li>Deixe o carregador do celular por perto. A tela do painel fica acesa, então o celular precisa de carga.</li>
+  </ol>
+
+  <div class="guia-avatar dica">
+    <img src="../assets/thiago-apontando.webp" alt="Thiago apontando para o passo a seguir" width="1376" height="1824">
+    <div>
+      <p><b>Vamos por partes.</b></p>
+      <p>São 5 passos, e cada um é curto. Faça um por vez, sem pressa. Se algum passo não der certo de primeira, volte e leia de novo com calma, ou pule para a parte "E se travar?" no fim do guia.</p>
+    </div>
+  </div>
+
+  <section class="passo" aria-labelledby="passo1">
+    <h2 id="passo1"><span class="passo-numero" aria-hidden="true">1</span>Onde achar o repositório</h2>
+    <p>O endereço é só este:</p>
+    <p><b>github.com/ersinkoc/phonebox</b></p>
+    <p>Abra esse endereço no navegador do computador. Na página do projeto, clique em <b>Releases</b>, que fica na lateral direita. É na página Releases que estão o aplicativo para Android e o agente para o PC.</p>
+    <div class="guia-avatar aviso">
+      <img src="../assets/thiago-nao.webp" alt="Thiago com a mão levantada em gesto de parada, dizendo não" width="1376" height="1824">
+      <div>
+        <p><b>Não baixe de outro lugar.</b></p>
+        <p>O aplicativo não está em loja nenhuma, só no repositório. Se algum site oferecer o PhoneBox para baixar, não baixe. Use só o endereço github.com/ersinkoc/phonebox.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="passo" aria-labelledby="passo2">
+    <h2 id="passo2"><span class="passo-numero" aria-hidden="true">2</span>Instala o agente no PC</h2>
+    <p>O agente é o programinha que fica no computador e conversa com o celular. A forma mais simples de instalar é com um comando, que baixa a versão mais recente, confere o código de verificação SHA-256 e abre as configurações no navegador.</p>
+    <h3>No Windows</h3>
+    <ol>
+      <li>Abra o menu Iniciar, digite <b>PowerShell</b> e abra o Windows PowerShell.</li>
+      <li>Cole este comando e aperte Enter:
+        <pre><code>irm https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.ps1 | iex</code></pre>
+      </li>
+      <li>Espere terminar. Ele baixa a versão mais recente, confere e abre as configurações no navegador, no endereço http://127.0.0.1:8765.</li>
+    </ol>
+    <h3>No Linux ou no Mac</h3>
+    <ol>
+      <li>Abra o terminal do seu sistema.</li>
+      <li>Cole este comando e aperte Enter:
+        <pre><code>curl -fsSL https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.sh | bash</code></pre>
+      </li>
+      <li>Espere terminar. Ele baixa a versão mais recente, confere e abre as configurações no navegador, no endereço http://127.0.0.1:8765.</li>
+    </ol>
+    <p>Se quiser instalar de novo depois, para atualizar ou reparar, é só rodar o mesmo comando. As configurações e os pareamentos são mantidos.</p>
+    <div class="guia-avatar aviso">
+      <img src="../assets/thiago-nao.webp" alt="Thiago com a mão levantada em gesto de parada, dizendo não" width="1376" height="1824">
+      <div>
+        <p><b>Leia o script antes de rodar.</b></p>
+        <p>Esses comandos baixam e rodam um script da internet. Antes de rodar, abra o endereço do script no navegador e leia o que ele faz. Só rode o que vem do repositório oficial, em github.com/ersinkoc/phonebox. Os scripts são <a href="https://github.com/ersinkoc/phonebox/blob/main/setup.ps1" rel="noopener">setup.ps1 (Windows)</a> e <a href="https://github.com/ersinkoc/phonebox/blob/main/setup.sh" rel="noopener">setup.sh (Linux e Mac)</a>.</p>
+        <p>O Windows pode mostrar um aviso do SmartScreen ou do antivírus, porque o agente ainda não é assinado. O projeto explica que a assinatura está a caminho e que o aviso é esperado. Se aparecer, leia o aviso com calma antes de decidir.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="passo" aria-labelledby="passo3">
+    <h2 id="passo3"><span class="passo-numero" aria-hidden="true">3</span>Instala no celular, por Wi-Fi</h2>
+    <p>Este é o jeito fácil, sem opções de desenvolvedor e sem cabo. Funciona assim:</p>
+    <ol>
+      <li>No computador, abra a página de configurações do PhoneBox. Ela abre sozinha depois da instalação, no endereço http://127.0.0.1:8765. No Windows, você também abre pelo ícone do PhoneBox na bandeja, perto do relógio.</li>
+      <li>Na página, vá em <b>Geral</b>, role até <b>Wi-Fi e Tailscale</b> e ligue a opção <b>Deixar o telefone conectar sem o cabo USB</b>.</li>
+      <li>Clique em <b>Salvar</b> e depois em <b>Reiniciar para aplicar</b>, no topo da página.</li>
+      <li>Quando aparecer <b>Pair a phone over Wi-Fi</b> (Emparelhar um telefone por Wi-Fi), clique nele. A janela mostra dois QR codes: um baixa o aplicativo e o outro faz o pareamento.</li>
+      <li>No celular, abra a câmera e aponte para o QR code do pareamento. Abra o link que aparecer e toque em <b>Open in PhoneBox</b> (Abrir no PhoneBox).</li>
+      <li>O celular vai avisar que o aplicativo não é da loja. Isso é normal, porque o aplicativo só existe no repositório. Toque em <b>Permitir</b> e depois em <b>Instalar</b>.</li>
+      <li>O celular pede para confirmar um código. Confira se o código no celular é o mesmo que aparece na janela do computador e confirme.</li>
+      <li>Pronto, pareado. O painel abre no celular.</li>
+    </ol>
+    <p>Lembre: o celular e o computador precisam estar na mesma rede Wi-Fi. O pareamento por Wi-Fi não precisa de opções de desenvolvedor, nem de depuração USB, nem de adb.</p>
+  </section>
+
+  <section class="passo" aria-labelledby="passo4">
+    <h2 id="passo4"><span class="passo-numero" aria-hidden="true">4</span>Pelo cabo, se preferir</h2>
+    <p>Se preferir ligar pelo cabo, o caminho é este:</p>
+    <ol>
+      <li>No celular, ative as <b>Opções de desenvolvedor</b> e ligue a <b>Depuração USB</b>.</li>
+      <li>Ligue o celular no computador com o cabo de dados.</li>
+      <li>Quando o celular perguntar se permite a depuração USB, toque em <b>Permitir</b>.</li>
+      <li>O programa de instalação coloca o aplicativo no celular, ou você usa <b>Configurações, Geral, Instalar o aplicativo do telefone</b> na página de configurações. Depois disso, o celular acorda e abre o painel sozinho sempre que for ligado no cabo.</li>
+    </ol>
+    <p>Em alguns celulares Xiaomi, Redmi e POCO, também é preciso ligar <b>Instalar via USB</b> e <b>Depuração USB (configurações de segurança)</b> e reiniciar o celular.</p>
+    <div class="guia-avatar aviso">
+      <img src="../assets/thiago-nao.webp" alt="Thiago com a mão levantada em gesto de parada, dizendo não" width="1376" height="1824">
+      <div>
+        <p><b>Só autorize os seus computadores.</b></p>
+        <p>A depuração USB dá ao computador controle sobre o celular. Só permita nos seus próprios computadores. Se quiser retirar depois, vá em Opções de desenvolvedor, Revogar autorizações de depuração USB.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="passo" aria-labelledby="passo5">
+    <h2 id="passo5"><span class="passo-numero" aria-hidden="true">5</span>Monta o painel</h2>
+    <p>Agora vem a parte divertida:</p>
+    <ol>
+      <li>Abra a página de configurações no navegador, em http://127.0.0.1:8765.</li>
+      <li>Em <b>Páginas</b>, escolha um modelo pronto. Tem modelos de início, sistema, limite de IA, sessões, música, agenda, automação e painel de controle.</li>
+      <li>Arraste e mude o tamanho dos widgets. Use a <b>prévia ao vivo</b> para ver as mudanças com os dados de verdade, antes de salvar.</li>
+      <li>Clique em <b>Salvar</b>.</li>
+    </ol>
+    <p>Para o primeiro painel, comece simples: CPU, música e um botão. Só isso já funciona. Depois você ajusta do seu jeito, cria outras páginas e troca os widgets. Para mudar de página no celular, deslize o dedo, toque nos pontinhos da página ou use as teclas de volume do celular.</p>
+    <p>O projeto tem um site de demonstração, em ersinkoc.github.io/phonebox, onde dá para testar o painel e o editor antes, com dados de demonstração.</p>
+  </section>
+
+  <h2>Deu certo? Confira</h2>
+  <div class="guia-avatar ok">
+    <img src="../assets/thiago-joinha.webp" alt="Thiago sorrindo e fazendo joinha" width="1376" height="1824">
+    <div>
+      <p><b>Se tudo isso estiver acontecendo, deu certo.</b></p>
+      <ul>
+        <li>O painel abre no celular e mostra os números do PC ao vivo.</li>
+        <li>A música que está tocando aparece, com botão de pular faixa.</li>
+        <li>Os botões de toque funcionam, como abrir um programa ou mutar o microfone.</li>
+      </ul>
+      <p>Agora é só deixar o celular na mesa e usar. Deixe o carregador ligado, porque a tela do painel fica acesa.</p>
+    </div>
+  </div>
+
+  <h2>E se travar?</h2>
+  <ul>
+    <li><b>O celular não encontra o computador.</b> Confira se os dois estão na mesma rede Wi-Fi. Se estiverem em redes diferentes, não funciona. O projeto sugere o Tailscale para esse caso, instalado nos dois.</li>
+    <li><b>O Windows perguntou sobre o firewall.</b> Quando você liga o Wi-Fi nas configurações, o Windows pede para deixar o PhoneBox passar pelo firewall. Permita só para redes privadas.</li>
+    <li><b>O computador não acha o celular pelo cabo.</b> Confira se o cabo é de dados, e não só de carga. Confira também se a depuração USB está ligada e se você tocou em Permitir no celular.</li>
+    <li><b>O aplicativo não atualiza.</b> Se o celular estiver pareado por Wi-Fi, toque no aviso de atualização no painel. Se estiver pelo cabo, a atualização vem pelo cabo.</li>
+    <li><b>Quer ligar em mais de um computador?</b> Dá para parear o mesmo celular com vários computadores, um de cada vez. A lista de computadores aparece no celular e você troca entre eles por Wi-Fi.</li>
+  </ul>
+  <p>Se nada disso resolver, o guia de instalação do projeto, em github.com/ersinkoc/phonebox, na pasta docs, arquivo SETUP.md, tem a parte de solução de problemas, desinstalação e outros jeitos de instalar.</p>
+
+  <h2>Fontes</h2>
+  <ul>
+    <li><a href="https://github.com/ersinkoc/phonebox" rel="noopener">PhoneBox no GitHub, ersinkoc/phonebox</a></li>
+    <li><a href="https://github.com/ersinkoc/phonebox/blob/main/README.md" rel="noopener">README do PhoneBox, com o guia rápido</a></li>
+    <li><a href="https://github.com/ersinkoc/phonebox/blob/main/docs/SETUP.md" rel="noopener">Guia de instalação do PhoneBox (SETUP.md)</a></li>
+    <li><a href="https://ersinkoc.github.io/phonebox/" rel="noopener">Demonstração ao vivo do PhoneBox</a></li>
+  </ul>
+  <p>As imagens e o vídeo desta página são do próprio projeto PhoneBox, com dados de demonstração.</p>
+</main>
+<footer>Pai Tech BR (@paitechbr). Conteúdo informativo e independente, produzido a título pessoal. Não substitui orientação profissional.</footer>
+</body>
+</html>
