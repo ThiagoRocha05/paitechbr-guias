@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ODAF e RTF: peça ao Claude do jeito certo | Guias do Pai Tech BR</title>
+<meta name="description" content="Guia passo a passo, como professor: a fórmula ODAF letra por letra com exemplos jurídicos, o prompt pronto para copiar, a versão rápida RTF, a regra de quando usar cada um, e como usar no chat do Claude e no Cowork.">
+<meta property="og:title" content="ODAF e RTF: peça ao Claude do jeito certo">
+<meta property="og:description" content="Passo a passo para qualquer pessoa fazer sozinha, em cerca de 20 minutos.">
+<meta property="og:image" content="../assets/thiago-apontando.webp">
+<link rel="icon" href="../assets/logo.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="site">
+  <img class="logo" src="../assets/logo.png" alt="Logo do Pai Tech BR">
+  <div><b>@paitechbr</b><span>Pai Tech BR · IA e Direito</span></div>
+</header>
+<nav class="breadcrumb" aria-label="Você está aqui"><a href="../index.html">← Todos os guias</a></nav>
+<main id="conteudo">
+  <h1>4 letras e 3 letras que <em>mudam o resultado</em> do Claude</h1>
+  <p class="meta">Guia do post do @paitechbr de 11/12/2026. Atualizado em 11/12/2026, com as informações do guia oficial da Anthropic.</p>
+
+  <section class="resumo" aria-labelledby="resumo-titulo">
+    <h2 id="resumo-titulo">Resumo: o que você vai conseguir</h2>
+    <p>Ao fim deste guia, você vai saber montar um pedido completo para o Claude com a fórmula ODAF, usar a versão rápida RTF quando o pedido for simples, e usar as duas no chat do Claude e no Cowork, com os arquivos do processo.</p>
+    <ul>
+      <li><b>Tempo:</b> cerca de 20 minutos, com calma.</li>
+      <li><b>Nível:</b> fácil, para qualquer pessoa. Você só precisa saber copiar e colar um texto.</li>
+      <li><b>Você vai precisar de:</b> uma conta no Claude e, para o exemplo completo, a pasta de um processo com a petição inicial, a contestação e a decisão.</li>
+      <li><b>Custo:</b> o chat do Claude tem plano gratuito. O Cowork, que trabalha com os arquivos do computador, exige plano pago (Pro, Max, Team ou Enterprise).</li>
+    </ul>
+  </section>
+
+  <h2>O que é o ODAF</h2>
+  <p>O ODAF é uma fórmula prática para montar o pedido para a IA. São 4 letras, e cada uma é uma parte do pedido: O de Objetivo, D de Dados, A de Ação e F de Formato.</p>
+  <p>O problema que ele resolve é simples. Quando você pede "Resuma o processo", o Claude não sabe o que você quer receber, nem de onde tirar a resposta, nem como entregar. O resumo sai genérico, sem datas, sem fonte e sem uso prático. Com o ODAF, cada uma dessas dúvidas já vem respondida dentro do próprio pedido.</p>
+  <p>A diferença não é o modelo. É o pedido.</p>
+
+  <div class="guia-avatar dica">
+    <img src="../assets/thiago-apontando.webp" alt="Thiago apontando para o passo a seguir" width="1376" height="1824">
+    <div>
+      <p><b>Vamos por partes.</b></p>
+      <p>São 6 passos, e cada um é curto. Faça um por vez, sem pressa. No fim, você tem o prompt pronto, sabe usar no chat e no Cowork, e sabe quando usar a versão rápida.</p>
+    </div>
+  </div>
+
+  <section class="passo" aria-labelledby="passo1">
+    <h2 id="passo1"><span class="passo-numero" aria-hidden="true">1</span>Veja a diferença</h2>
+    <p>O mesmo pedido, com duas formas de pedir. Leia os dois e repare no que muda:</p>
+    <ul>
+      <li><b>Pedido vago:</b> "Resuma o processo." O resultado é um resumo genérico, sem datas, sem fonte e sem uso prático.</li>
+      <li><b>Pedido com ODAF:</b> objetivo, dados, ação e formato, tudo escrito. O resultado é um resumo com fatos, datas e páginas, pronto para a audiência.</li>
+    </ul>
+    <p>O pedido vago deixa o Claude adivinhando. E adivinhar erra. O pedido com ODAF tira a adivinhação, porque diz o que entregar, de onde tirar, o que fazer e como entregar.</p>
+  </section>
+
+  <section class="passo" aria-labelledby="passo2">
+    <h2 id="passo2"><span class="passo-numero" aria-hidden="true">2</span>Monte o ODAF letra por letra</h2>
+    <p>Cada letra é uma pergunta que você responde antes de pedir. Faça na ordem, sempre:</p>
+
+    <h3>O, Objetivo: o que entregar</h3>
+    <p>Diga o que você quer receber no final. Seja específico, com tamanho e uso.</p>
+    <p><b>Exemplo:</b> "Um resumo de 1 página do processo, para preparar a audiência."</p>
+    <p><b>Pergunte-se:</b> o que eu quero receber no final?</p>
+
+    <h3>D, Dados: quais arquivos usar</h3>
+    <p>Diga de onde sai a resposta. Nomeie os arquivos, um por um, para o Claude não buscar em outro lugar.</p>
+    <p><b>Exemplo:</b> "Use só os arquivos da pasta do processo: petição inicial, contestação e decisão."</p>
+    <p><b>Pergunte-se:</b> de quais arquivos sai a resposta?</p>
+
+    <h3>A, Ação: o que fazer</h3>
+    <p>Diga o verbo da tarefa. Um verbo claro por vez.</p>
+    <p><b>Exemplo:</b> "Extraia os fatos, as datas, os pedidos de cada parte e as decisões."</p>
+    <p><b>Pergunte-se:</b> qual é o verbo da tarefa? Resumir, comparar, extrair, listar.</p>
+
+    <h3>F, Formato: como e onde salvar</h3>
+    <p>Diga como a entrega deve chegar, e onde ela deve ser salva.</p>
+    <p><b>Exemplo:</b> "Em tópicos curtos, com a fonte de cada item. Salve como resumo-processo.md na mesma pasta."</p>
+    <p><b>Pergunte-se:</b> como a entrega deve chegar?</p>
+    <p>Sem objetivo, o Claude adivinha. Sem dados, ele inventa a fonte. Sem ação, ele faz qualquer coisa. Sem formato, você refaz o trabalho.</p>
+  </section>
+
+  <section class="passo" aria-labelledby="passo3">
+    <h2 id="passo3"><span class="passo-numero" aria-hidden="true">3</span>Copie o prompt pronto</h2>
+    <p>Este é o prompt completo, com as 4 letras juntas. Copie exatamente como está, e guarde num arquivo de texto, para usar em qualquer processo:</p>
+    <pre><code>Objetivo: resumo de 1 página do processo, para preparar a audiência.
+Dados: só os arquivos da pasta do processo: petição inicial, contestação e decisão.
+Ação: extraia os fatos, as datas, os pedidos de cada parte e as decisões, com a página de cada fato.
+Formato: em tópicos curtos, com a fonte de cada item. Salve como resumo-processo.md na mesma pasta.</code></pre>
+    <p>Cada linha tem um motivo. Entenda linha por linha:</p>
+    <ul>
+      <li><b>"Objetivo: resumo de 1 página do processo, para preparar a audiência."</b> Esta linha diz o que entregar e para que serve. O tamanho de 1 página evita um resumo longo demais, e o uso, preparar a audiência, diz o nível de detalhe.</li>
+      <li><b>"Dados: só os arquivos da pasta do processo: petição inicial, contestação e decisão."</b> A palavra "só" é importante. Ela impede o Claude de buscar em outros arquivos ou de inventar conteúdo que não está nos documentos.</li>
+      <li><b>"Ação: extraia os fatos, as datas, os pedidos de cada parte e as decisões, com a página de cada fato."</b> Esta linha diz o que fazer e pede a página de cada fato. A página é o que permite você conferir depois, sem ler o processo inteiro de novo.</li>
+      <li><b>"Formato: em tópicos curtos, com a fonte de cada item. Salve como resumo-processo.md na mesma pasta."</b> Esta linha diz como a entrega chega e onde ela fica guardada. O formato certo é o que você usa sem precisar refazer.</li>
+    </ul>
+    <p>Para usar em outro processo, troque só o conteúdo das linhas. A estrutura fica a mesma.</p>
+  </section>
+
+  <section class="passo" aria-labelledby="passo4">
+    <h2 id="passo4"><span class="passo-numero" aria-hidden="true">4</span>Use no chat do Claude</h2>
+    <p>No chat, você cola o prompt e anexa os arquivos. Siga nesta ordem:</p>
+    <ol>
+      <li>Abra o chat do Claude, no site ou no aplicativo.</li>
+      <li>Anexe os arquivos do processo na conversa, com o botão de anexo. Se preferir, cole o texto do documento direto na mensagem.</li>
+      <li>Cole o prompt pronto, com as 4 letras, na mesma mensagem.</li>
+      <li>Envie e leia a resposta com atenção.</li>
+      <li>Confira os fatos que importam no documento original, como valores, datas e pedidos, antes de usar o resumo.</li>
+    </ol>
+    <p>Se o processo for muito longo, divida em partes e repita o mesmo processo para cada parte, sempre com o prompt antes. A linha de Dados continua valendo, porque ela diz quais arquivos o Claude deve usar em cada parte.</p>
+  </section>
+
+  <section class="passo" aria-labelledby="passo5">
+    <h2 id="passo5"><span class="passo-numero" aria-hidden="true">5</span>Use no Cowork</h2>
+    <p>O Cowork é o modo do Claude que lê e escreve arquivos no seu computador e executa tarefas em vários passos. É ele que salva o resumo direto na pasta do processo, sem você copiar e colar. O guia oficial da Anthropic lista advogados entre os principais usuários.</p>
+    <p>Para usar, siga estes passos:</p>
+    <ol>
+      <li>Instale o aplicativo do Claude para desktop, em claude.com/download, e entre com a sua conta. O Cowork exige plano pago (Pro, Max, Team ou Enterprise).</li>
+      <li>Abra o aplicativo e mude para o modo Cowork.</li>
+      <li>Conecte a pasta do processo, a partir da caixa de mensagem. Escolha só a pasta daquele processo, e nada mais.</li>
+      <li>Cole o prompt pronto, com as 4 letras, e envie.</li>
+      <li>Leia o resumo que o Claude salvou na pasta e confira os fatos no documento original antes de usar.</li>
+    </ol>
+    <div class="guia-avatar aviso">
+      <img src="../assets/thiago-nao.webp" alt="Thiago com a mão levantada em gesto de parada, dizendo não" width="1376" height="1824">
+      <div>
+        <p><b>O Claude não vê nenhum arquivo até você conectar a pasta.</b></p>
+        <p>Isso é uma proteção, e não um defeito. O Claude só lê o que você conectar, e a pasta conectada é onde ele pode ler, editar e criar arquivos. Por isso, conecte só a pasta do processo, e nunca a pasta de documentos inteira. E faça uma cópia de segurança dos arquivos importantes antes de começar.</p>
+      </div>
+    </div>
+    <p>Depois de conectar a pasta uma vez, o trabalho fica mais rápido: o próximo processo é só trocar a pasta e colar o mesmo prompt, com os arquivos novos.</p>
+  </section>
+
+  <section class="passo" aria-labelledby="passo6">
+    <h2 id="passo6"><span class="passo-numero" aria-hidden="true">6</span>A versão rápida: o RTF</h2>
+    <p>Nem todo pedido precisa das 4 letras. Quando o pedido é rápido e não tem arquivo, use o RTF, com 3 letras: R de Papel, T de Tarefa e F de Formato.</p>
+    <ul>
+      <li><b>R, Papel:</b> quem o Claude deve ser. Exemplo: "Você é um advogado trabalhista."</li>
+      <li><b>T, Tarefa:</b> o que fazer. Exemplo: "Resuma esta decisão em 5 tópicos."</li>
+      <li><b>F, Formato:</b> como entregar. Exemplo: "5 tópicos."</li>
+    </ul>
+    <p>O pedido inteiro fica assim: "Você é um advogado trabalhista. Resuma esta decisão em 5 tópicos." O papel dá o olhar certo, a tarefa dá o verbo e o formato dá o tamanho.</p>
+    <p>A regra para guardar é esta:</p>
+    <ul>
+      <li><b>ODAF para processo com arquivos.</b> Quando tem pasta, peças e decisão para ler, use as 4 letras.</li>
+      <li><b>RTF para pedido rápido sem arquivo.</b> Quando é uma pergunta, um texto curto ou uma decisão já na tela, use as 3 letras.</li>
+    </ul>
+    <p>Se você começar com o RTF e perceber que o pedido precisa de arquivos, troque para o ODAF e acrescente a linha de Dados. A fórmula cresce junto com o pedido.</p>
+  </section>
+
+  <h2>Limites honestos</h2>
+  <ul>
+    <li><b>O ODAF é uma fórmula prática, não um método oficial da Anthropic.</b> Ele organiza o pedido com as mesmas ideias que a documentação oficial recomenda, ser claro, dar contexto, dizer a tarefa e o formato, mas a sigla não é da Anthropic.</li>
+    <li><b>O Cowork exige plano pago.</b> Os planos são Pro, Max, Team ou Enterprise. No plano gratuito, use o chat, com os arquivos anexados.</li>
+    <li><b>O Claude não vê nenhum arquivo até você conectar a pasta.</b> No chat, anexe os arquivos. No Cowork, conecte a pasta do processo. Sem isso, o Claude não tem de onde tirar a resposta.</li>
+    <li><b>Confira sempre na fonte oficial.</b> A IA pode errar, inventar um artigo, trocar uma data ou citar um precedente que não existe. Confira os fatos no documento original antes de usar qualquer resumo.</li>
+    <li><b>O resumo não substitui a leitura.</b> Use o resumo para preparar a audiência, e não como única fonte. A decisão final sobre o processo é sempre sua.</li>
+    <li><b>Não deixe a IA agir sozinha.</b> Nunca deixe o Claude enviar, responder ou protocolar nada por conta própria. Revise antes de qualquer envio.</li>
+  </ul>
+
+  <h2>Deu certo? Confira</h2>
+  <div class="guia-avatar ok">
+    <img src="../assets/thiago-joinha.webp" alt="Thiago sorrindo e fazendo joinha" width="1376" height="1824">
+    <div>
+      <p><b>Se tudo isso estiver acontecendo, deu certo.</b></p>
+      <ul>
+        <li>Você monta o pedido com as 4 letras antes de enviar, e não depois.</li>
+        <li>O resumo vem com fatos, datas e páginas, e você confere no documento original.</li>
+        <li>O arquivo resumo-processo.md aparece na pasta do processo, no Cowork, ou você salva o resumo do chat.</li>
+        <li>Para pedido rápido sem arquivo, você usa o RTF, com papel, tarefa e formato.</li>
+      </ul>
+      <p>Agora a fórmula faz parte da sua rotina, como conferir a fonte antes de acreditar num resumo.</p>
+    </div>
+  </div>
+
+  <h2>E se travar?</h2>
+  <ul>
+    <li><b>O resumo saiu genérico, sem datas e sem fonte.</b> Volte ao passo 2 e confira se o Objetivo tem tamanho e uso, e se a Ação pede a página de cada fato. Pedido vago devolve resumo vago.</li>
+    <li><b>O Claude usou arquivos errados, ou inventou conteúdo.</b> Confira a linha de Dados. Ela precisa nomear os arquivos, com a palavra "só". No chat, confira se os arquivos certos estão anexados. No Cowork, confira se a pasta conectada é a do processo.</li>
+    <li><b>O Cowork não aparece no aplicativo.</b> Confira se você está no aplicativo para desktop, e não no site, e se o seu plano é pago (Pro, Max, Team ou Enterprise). O Cowork não está no plano gratuito.</li>
+    <li><b>O resumo foi salvo no lugar errado.</b> Confira a linha de Formato. Ela precisa dizer o nome do arquivo e a pasta. Sem isso, o Claude escolhe o lugar sozinho.</li>
+    <li><b>O Claude disse que não achou os arquivos.</b> No Cowork, a pasta precisa estar conectada antes do pedido. Conecte a pasta, depois cole o prompt. A ordem importa.</li>
+  </ul>
+
+  <h2>Fontes</h2>
+  <ul>
+    <li><a href="https://academy.claude.com/courses/introduction-to-claude-cowork/getting-set-up" rel="noopener">Claude Academy, Setting up Claude Cowork (guia oficial da Anthropic)</a></li>
+    <li><a href="https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview" rel="noopener">Anthropic, Prompt engineering overview (documentação oficial)</a></li>
+  </ul>
+  <p>Este guia explica o assunto em linguagem simples. Para o detalhe técnico, consulte as fontes oficiais acima.</p>
+</main>
+<footer>Pai Tech BR (@paitechbr). Conteúdo informativo e independente, produzido a título pessoal. Não substitui orientação profissional.</footer>
+</body>
+</html>
