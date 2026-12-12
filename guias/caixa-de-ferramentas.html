@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caixa de Ferramentas: guia da série | Guias do Pai Tech BR</title>
+<meta name="description" content="Guia da série Caixa de Ferramentas do @paitechbr: como ativar as Habilidades do Claude e 4 habilidades prontas para advogado, com o texto completo para copiar.">
+<meta property="og:title" content="Caixa de Ferramentas: guia da série">
+<meta property="og:description" content="Guia da série Caixa de Ferramentas do @paitechbr: como ativar as Habilidades do Claude e 4 habilidades prontas para advogado, com o texto completo para copiar.">
+<meta property="og:image" content="../assets/thiago-apontando.webp">
+<link rel="icon" href="../assets/logo.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="site">
+  <img class="logo" src="../assets/logo.png" alt="Logo do Pai Tech BR">
+  <div><b>@paitechbr</b><span>Pai Tech BR · IA e Direito</span></div>
+</header>
+<nav class="breadcrumb" aria-label="Você está aqui"><a href="../index.html">← Todos os guias</a></nav>
+<main id="conteudo">
+  <h1>Caixa de Ferramentas: <em>IA que trabalha do seu jeito</em></h1>
+  <p class="meta">Guias da série Caixa de Ferramentas do @paitechbr. Cada post vira uma seção desta página. Atualizado em 12/12/2026, com as informações da central de ajuda oficial do Claude.</p>
+  <div class="tl">
+    <p><b>Nesta página</b></p>
+    <ul>
+      <li><a href="#como-ativar-habilidades">Como ativar e subir uma Habilidade (base para os posts da série)</a> (post de 20/12)</li>
+      <li><a href="#habilidades-para-advogado">4 Habilidades prontas para advogado</a> (post de 20/12)</li>
+    </ul>
+  </div>
+  <section id="como-ativar-habilidades" aria-labelledby="como-ativar-habilidades-titulo">
+  <h2 id="como-ativar-habilidades-titulo">Como ativar e subir uma Habilidade</h2>
+  <p class="meta">Post do @paitechbr de 20/12/2026.</p>
+  <div class="resumo">
+    <h3>Resumo: o que você vai conseguir</h3>
+    <p>Ao fim desta seção, as Habilidades estão ligadas na sua conta e você sabe montar o arquivo ZIP certo para subir uma habilidade sua.</p>
+    <ul>
+      <li><b>Tempo:</b> cerca de 10 minutos.</li>
+      <li><b>Nível:</b> fácil. Você precisa saber criar uma pasta e compactar em ZIP.</li>
+      <li><b>Você vai precisar de:</b> uma conta no Claude.</li>
+      <li><b>Custo:</b> as Habilidades estão disponíveis nos planos Free, Pro, Max, Team e Enterprise.</li>
+    </ul>
+  </div>
+  <section class="passo" aria-labelledby="ativar-passo1">
+    <h3 id="ativar-passo1"><span class="passo-numero" aria-hidden="true">1</span>Ligue a execução de código</h3>
+    <p>As Habilidades só funcionam com a execução de código ligada. No Claude, abra Configurações e procure a opção de execução de código e criação de arquivos. Ligue.</p>
+
+  </section>
+  <section class="passo" aria-labelledby="ativar-passo2">
+    <h3 id="ativar-passo2"><span class="passo-numero" aria-hidden="true">2</span>Monte a pasta da habilidade</h3>
+    <p>Uma habilidade é uma pasta com um arquivo chamado <code>skill.md</code> dentro. O arquivo começa com um cabeçalho com nome e descrição e, abaixo dele, as suas instruções em texto normal:</p>
+    <pre><code>peticao-padrao-escritorio/
+└── skill.md</code></pre>
+    <ul>
+      <li><b>name:</b> até 64 caracteres. Use o mesmo nome da pasta, em minúsculas e com hífen.</li>
+      <li><b>description:</b> até 200 caracteres. É por ela que o Claude decide quando usar a habilidade, então diga em que tarefa ela entra.</li>
+    </ul>
+
+  </section>
+  <section class="passo" aria-labelledby="ativar-passo3">
+    <h3 id="ativar-passo3"><span class="passo-numero" aria-hidden="true">3</span>Compacte do jeito certo</h3>
+    <p>Compacte a pasta inteira em ZIP. O ZIP precisa ter a pasta da habilidade na raiz, e não uma subpasta dentro de outra. Se você abrir o ZIP e vir direto o <code>skill.md</code> solto, sem a pasta, refaça.</p>
+
+  </section>
+  <section class="passo" aria-labelledby="ativar-passo4">
+    <h3 id="ativar-passo4"><span class="passo-numero" aria-hidden="true">4</span>Suba e ative</h3>
+    <p>No Claude, abra Personalizar e depois Habilidades. Adicione o ZIP e ligue a habilidade. A partir daí, quando você pedir uma tarefa que combina com a descrição, o Claude usa as suas regras.</p>
+
+  </section>
+  <div class="guia-avatar aviso">
+    <img src="../assets/thiago-nao.webp" alt="Thiago com a mão levantada em gesto de parada, dizendo não" width="1376" height="1824">
+    <div>
+      <p><b>Habilidade baixada da internet: leia antes de subir.</b></p>
+      <p>Uma habilidade pode conter instruções e código. Só suba o que você leu e entendeu. E nunca coloque senha, token ou dado de cliente dentro do arquivo.</p>
+
+    </div>
+  </div>
+  <h3>Fontes</h3>
+  <ul>
+    <li><a href="https://support.claude.com/pt/articles/12512198-como-criar-habilidades-personalizadas" rel="noopener">Central de ajuda do Claude, Como criar habilidades personalizadas</a></li>
+    <li><a href="https://support.claude.com/pt/articles/12512180-usar-skills-no-claude" rel="noopener">Central de ajuda do Claude, Usar Skills no Claude</a></li>
+  </ul>
+  </section>
+  <section id="habilidades-para-advogado" aria-labelledby="habilidades-para-advogado-titulo">
+  <h2 id="habilidades-para-advogado-titulo">4 Habilidades prontas para advogado: o que escrever dentro</h2>
+  <p class="meta">Post do @paitechbr de 20/12/2026.</p>
+  <div class="resumo">
+    <h3>Resumo: o que você vai conseguir</h3>
+    <p>Ao fim desta seção, você tem quatro habilidades completas para copiar, adaptar ao seu escritório e subir no Claude, além do raciocínio para criar as suas.</p>
+    <ul>
+      <li><b>Tempo:</b> cerca de 30 minutos para adaptar e subir as quatro.</li>
+      <li><b>Nível:</b> intermediário. Você já precisa ter feito a seção anterior.</li>
+      <li><b>Você vai precisar de:</b> uma conta no Claude com as Habilidades ligadas.</li>
+      <li><b>Custo:</b> nenhum além do plano que você já usa.</li>
+    </ul>
+  </div>
+  <div class="guia-avatar dica">
+    <img src="../assets/thiago-apontando.webp" alt="Thiago apontando para o passo a seguir" width="1376" height="1824">
+    <div>
+      <p><b>Toda habilidade boa tem três partes.</b></p>
+      <p>Quando usar, o passo a passo e o que nunca fazer. As quatro abaixo seguem esse desenho. Troque as regras pelas do seu escritório: quanto mais parecida com o seu jeito de trabalhar, melhor o resultado.</p>
+
+    </div>
+  </div>
+  <section class="passo" aria-labelledby="adv-passo1">
+    <h3 id="adv-passo1"><span class="passo-numero" aria-hidden="true">1</span>Petição no padrão do escritório</h3>
+    <p>Crie a pasta <code>peticao-padrao-escritorio</code>, salve o texto abaixo como <code>skill.md</code> dentro dela, compacte e suba como na seção anterior.</p>
+    <pre><code>---
+name: peticao-padrao-escritorio
+description: Use ao redigir ou revisar petições, contestações e recursos do escritório. Aplica a estrutura, o estilo de citação e as expressões proibidas do escritório.
+---
+
+# Petição no padrão do escritório
+
+## Quando usar
+Sempre que eu pedir uma peça processual ou a revisão de uma.
+
+## Estrutura obrigatória
+1. Endereçamento.
+2. Qualificação das partes em um parágrafo.
+3. Dos fatos: em ordem cronológica, com datas.
+4. Do direito: um tópico por tese, com título.
+5. Dos pedidos: numerados, cada um com o fundamento entre parênteses.
+6. Valor da causa e fechamento.
+
+## Como citar
+- Lei: número, artigo e inciso, sem transcrever o artigo inteiro.
+- Jurisprudência: tribunal, número do processo, relator e data. Nunca invente julgado. Se eu não fornecer o precedente, escreva [INSERIR PRECEDENTE] no lugar.
+
+## Nunca escrever
+- &quot;Data venia&quot;, &quot;outrossim&quot;, &quot;destarte&quot;, &quot;Vossa Excelência há de convir&quot;.
+- Adjetivos sobre a parte contrária.
+
+## Ao terminar
+Liste no fim o que precisa de conferência humana: datas, valores e citações.</code></pre>
+
+  </section>
+  <section class="passo" aria-labelledby="adv-passo2">
+    <h3 id="adv-passo2"><span class="passo-numero" aria-hidden="true">2</span>Resumo para o cliente</h3>
+    <p>Crie a pasta <code>resumo-para-cliente</code>, salve o texto abaixo como <code>skill.md</code> dentro dela, compacte e suba como na seção anterior.</p>
+    <pre><code>---
+name: resumo-para-cliente
+description: Use quando eu pedir para explicar um andamento processual, decisão ou movimentação para o cliente. Transforma o texto jurídico em linguagem simples.
+---
+
+# Resumo para o cliente
+
+## Quando usar
+Quando eu colar um andamento, despacho, decisão ou intimação e pedir uma explicação para o cliente.
+
+## Regras
+- No máximo 5 linhas.
+- Sem juridiquês. Se um termo técnico for inevitável, explique entre parênteses.
+- Diga o que aconteceu, o que muda para o cliente e qual é o próximo passo.
+- Se houver prazo para o cliente, destaque a data.
+- Nunca prometa resultado e nunca dê porcentagem de chance de ganhar.
+
+## Formato
+Mensagem pronta para WhatsApp, começando por &quot;Olá, [nome do cliente]&quot;.
+
+## Ao terminar
+Escreva abaixo, separado, o que eu devo conferir antes de enviar.</code></pre>
+
+  </section>
+  <section class="passo" aria-labelledby="adv-passo3">
+    <h3 id="adv-passo3"><span class="passo-numero" aria-hidden="true">3</span>Checklist de contrato</h3>
+    <p>Crie a pasta <code>checklist-contrato</code>, salve o texto abaixo como <code>skill.md</code> dentro dela, compacte e suba como na seção anterior.</p>
+    <pre><code>---
+name: checklist-contrato
+description: Use quando eu pedir para conferir ou revisar um contrato. Verifica cláusulas essenciais e aponta o que falta ou está ambíguo.
+---
+
+# Checklist de contrato
+
+## Quando usar
+Quando eu enviar um contrato e pedir conferência, revisão ou checklist.
+
+## Confira, nesta ordem
+1. Partes e qualificação completas.
+2. Objeto: está claro o que é entregue?
+3. Prazo de vigência e de entrega.
+4. Preço, forma de pagamento e reajuste (índice e periodicidade).
+5. Multa por atraso e por rescisão: valor e limite.
+6. Rescisão: hipóteses e aviso prévio.
+7. Foro ou cláusula de arbitragem.
+8. Confidencialidade e proteção de dados, se houver dado pessoal.
+
+## Formato
+Uma tabela com três colunas: item, o que o contrato diz (com o número da cláusula) e situação (ok, falta ou ambíguo).
+
+## Regras
+- Cite sempre o número da cláusula.
+- Não reescreva o contrato. Aponte e sugira em uma linha.
+- Se a cláusula não existir, escreva &quot;não encontrada&quot;, nunca suponha.</code></pre>
+
+  </section>
+  <section class="passo" aria-labelledby="adv-passo4">
+    <h3 id="adv-passo4"><span class="passo-numero" aria-hidden="true">4</span>Revisão de clareza</h3>
+    <p>Crie a pasta <code>revisao-de-clareza</code>, salve o texto abaixo como <code>skill.md</code> dentro dela, compacte e suba como na seção anterior.</p>
+    <pre><code>---
+name: revisao-de-clareza
+description: Use quando eu pedir revisão de clareza ou de linguagem de um texto jurídico. Aponta problemas de redação sem alterar teses, fatos ou pedidos.
+---
+
+# Revisão de clareza
+
+## Quando usar
+Quando eu pedir para deixar uma peça, parecer ou e-mail mais claro.
+
+## O que apontar
+- Frases com mais de 35 palavras.
+- Palavras ou expressões repetidas no mesmo parágrafo.
+- Juridiquês que tem equivalente simples.
+- Voz passiva que esconde quem fez o quê.
+- Parágrafos com mais de uma ideia.
+
+## Regras
+- Nunca altere tese, fato, data, valor, pedido ou citação.
+- Mostre cada sugestão como: trecho original, sugestão e motivo em poucas palavras.
+- Se o texto estiver bom, diga que está bom. Não invente problema.</code></pre>
+
+  </section>
+  <h3>Limites honestos</h3>
+  <ul>
+    <li><b>A responsabilidade continua sua.</b> Confira tudo antes de protocolar ou enviar ao cliente. A IA pode errar data, trocar artigo ou citar precedente que não existe, e já houve advogado multado por isso.</li>
+    <li><b>Sigilo profissional.</b> Antes de colocar documento de cliente em qualquer IA, confira a política de dados da ferramenta e do seu plano, e retire o que não for necessário para a tarefa.</li>
+    <li><b>A habilidade não garante obediência total.</b> Ela aumenta muito a chance de o Claude seguir o padrão, mas revise como revisaria o texto de um estagiário.</li>
+  </ul>
+  <div class="guia-avatar ok">
+    <img src="../assets/thiago-joinha.webp" alt="Thiago sorrindo e fazendo joinha" width="1376" height="1824">
+    <div>
+      <p><b>Deu certo se</b> você pede "faça a petição" sem repetir as regras, e a peça já vem na estrutura do escritório, com a lista do que conferir no fim.</p>
+
+    </div>
+  </div>
+  <h3>E se travar?</h3>
+  <ul>
+    <li><b>O Claude não usa a habilidade.</b> Reescreva a description dizendo com clareza a tarefa, como "Use ao redigir petições". Ou peça direto: "use a habilidade peticao-padrao-escritorio".</li>
+    <li><b>O upload deu erro.</b> Confira se o ZIP tem a pasta na raiz, se o nome da pasta é igual ao name do arquivo e se a description tem até 200 caracteres.</li>
+  </ul>
+  <h3>Fontes</h3>
+  <ul>
+    <li><a href="https://support.claude.com/pt/articles/12512198-como-criar-habilidades-personalizadas" rel="noopener">Central de ajuda do Claude, Como criar habilidades personalizadas</a></li>
+  </ul>
+  </section>
+</main>
+<footer>Pai Tech BR (@paitechbr). Conteúdo informativo e independente, produzido a título pessoal. Não substitui orientação profissional.</footer>
+</body>
+</html>
