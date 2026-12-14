@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Publicação no e-mail vira planilha de prazos | Guias do Pai Tech BR</title>
+<meta name="description" content="Guia passo a passo com o Claude para a IA ler publicações e intimações que chegam por e-mail, montar uma planilha de controle de prazos no Google Sheets e atualizar a lista toda manhã, com conferência e cuidado profissional.">
+<meta property="og:title" content="Publicação no e-mail vira planilha de prazos">
+<meta property="og:description" content="Passo a passo, prompts prontos e automação diária para organizar publicações sem digitar linha por linha.">
+<meta property="og:image" content="../assets/thiago-apontando.webp">
+<link rel="icon" href="../assets/logo.png">
+<link rel="stylesheet" href="../style.css">
+<style>html{font-size:112.5%}</style>
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="site">
+  <img class="logo" src="../assets/logo.png" alt="Logo do Pai Tech BR">
+  <div><b>@paitechbr</b><span>Pai Tech BR · IA e Direito</span></div>
+</header>
+<nav class="breadcrumb" aria-label="Você está aqui"><a href="../index.html">← Todos os guias</a></nav>
+<main id="conteudo">
+  <h1>Publicação no e-mail vira <em>planilha de prazos</em> em 10 minutos</h1>
+  <p class="meta">Guia do post do @paitechbr de 12/12/2026. Atualizado em 12/12/2026, com fontes oficiais da Anthropic, do Google, da Meta, do CNJ e do Planalto.</p>
+
+  <section class="resumo" aria-labelledby="resumo-titulo">
+    <h2 id="resumo-titulo">Resumo: o que você vai conseguir</h2>
+    <p>Ao fim deste guia, a IA vai ler os e-mails de publicação e intimação da sua caixa, extrair processo, parte, tribunal, ato e prazo como estão escritos, montar uma planilha de controle no Google Sheets e, depois, atualizar essa planilha toda manhã com as publicações novas.</p>
+    <ul>
+      <li><b>Tempo:</b> cerca de 10 minutos para montar a primeira versão.</li>
+      <li><b>Nível:</b> fácil. Você precisa saber copiar e colar um texto e conferir o resultado.</li>
+      <li><b>Você vai precisar de:</b> uma conta no Claude, uma conta do Google com Gmail e Google Sheets e e-mails de publicação chegando na caixa.</li>
+      <li><b>Custo, sem letra miúda:</b> o conector do Gmail está disponível em todos os planos do Claude, Free incluído. O conector do Google Sheets está em beta: confira se ele aparece na sua conta, porque a Anthropic não confirmou nas páginas oficiais se ele é liberado no Free, e os planos pagos destravam a rota completa. A automação diária com tarefa agendada é recurso dos planos pagos. No Free, a alternativa honesta é a rotina da manhã: colar o prompt 2 na mão, todo dia. O plano Free tem uso limitado a cada 5 horas e por semana. O Pro custa US$ 20 por mês no plano mensal ou US$ 17 por mês no anual, com US$ 200 pagos de uma vez, sem impostos. Confira o preço local na tela de pagamento antes de assinar.</li>
+      <li><b>Regra de ouro:</b> a IA organiza e alerta. Quem confere a publicação oficial e conta o prazo é você.</li>
+    </ul>
+  </section>
+
+  <h2>1. O que você vai construir</h2>
+  <p>Imagine esta rotina. Toda manhã chegam e-mails de publicação de sistemas dos tribunais, do DJEN ou de um serviço de recorte. Dentro de cada e-mail estão o número do processo, a parte, o tribunal, a vara, o ato e o prazo. O controle costuma ser manual: abrir e-mail por e-mail, copiar os dados para uma planilha e torcer para nada passar.</p>
+  <p>Neste guia, esse trabalho vira uma receita em quatro movimentos. Primeiro, você conecta o Gmail e o Google Sheets ao Claude. Segundo, cola um prompt pronto que manda ler as publicações e criar a planilha. Terceiro, confere cada linha no e-mail original e na publicação oficial. Quarto, cola um segundo prompt que transforma a tarefa em automação diária, sem duplicar linhas.</p>
+  <p>O exemplo usado aqui é totalmente fictício. Número do processo, nome, vara e datas foram inventados para ensinar o caminho sem expor dado de cliente.</p>
+  <pre><code>EXEMPLO FICTÍCIO
+Remetente: Recorte de Publicações (exemplo)
+Assunto: Publicação DJEN, processo 0001234-56.2026.8.26.0100
+
+Tribunal de Justiça de São Paulo, 3ª Vara Cível da Capital.
+Processo 0001234-56.2026.8.26.0100.
+Parte: Maria Exemplo da Silva.
+Ato: despacho que intima a parte autora para se manifestar
+sobre a contestação, prazo de 15 dias.
+Data da publicação informada no e-mail: 11/12/2026.</code></pre>
+  <p>Depois da receita, esse e-mail vira uma linha na aba Prazos, com data da publicação, processo, parte, tribunal e vara, ato resumido, prazo final para você preencher depois de contar, status, responsável e a referência do e-mail de origem. A aba Resumo mostra publicações da semana, prazos de hoje, vencidos em aberto e a contagem por status, tudo por fórmula.</p>
+
+  <div class="guia-avatar dica">
+    <img src="../assets/thiago-apontando.webp" alt="Thiago apontando para o passo a seguir" width="1376" height="1824">
+    <div>
+      <p><b>Vamos por partes, sem pular a conferência.</b></p>
+      <p>Monte primeiro com calma, confira linha por linha e só depois ligue a automação. Automação boa é a que você já viu funcionar na sua frente.</p>
+    </div>
+  </div>
+
+  <h2>2. O aviso jurídico antes de tudo</h2>
+  <p>Este é o ponto mais importante do guia. E-mail de recorte, aviso de sistema e notificação parecida ajudam a não perder a publicação, mas não substituem a publicação oficial nem a sua contagem do prazo.</p>
+  <ul>
+    <li><b>E-mail de aviso não é a intimação.</b> A Resolução CNJ nº 455/2022, art. 11, § 3º, com redação da Resolução CNJ nº 569/2024, diz que, quando a lei não exige vista ou intimação pessoal, os prazos processuais são contados a partir da publicação no DJEN, na forma do art. 224, §§ 1º e 2º, do CPC. A mesma regra diz que intimação ou comunicação concomitante por outros meios tem valor meramente informacional.</li>
+    <li><b>A correspondência eletrônica de aviso é informativa.</b> A Lei nº 11.419/2006, art. 5º, § 4º, prevê a remessa de correspondência eletrônica apenas em caráter informativo, comunicando o envio da intimação.</li>
+    <li><b>Disponibilização, publicação e início da contagem são momentos diferentes.</b> A Lei nº 11.419/2006, art. 4º, § 3º, considera data da publicação o primeiro dia útil seguinte ao da disponibilização no Diário da Justiça eletrônico. O art. 4º, § 4º, diz que os prazos processuais têm início no primeiro dia útil que seguir ao considerado como data da publicação. O CPC, art. 224, §§ 2º e 3º, traz a mesma lógica de deslocamentos.</li>
+    <li><b>Prazo processual em dias conta somente dias úteis.</b> É o CPC, Lei nº 13.105/2015, art. 219. O parágrafo único limita essa regra aos prazos processuais.</li>
+  </ul>
+  <p>Por isso, os prompts deste guia proíbem a IA de calcular a data final do prazo. Ela copia o prazo como está escrito no e-mail, por exemplo prazo de 15 dias, e deixa a coluna Prazo final com a expressão a contar, salvo se a data final já estiver escrita no e-mail. Depois, você confere a publicação oficial, considera feriados locais, suspensão de expediente e o canal oficial de cada intimação, conta o prazo e preenche a data.</p>
+  <p>Se houver divergência entre o e-mail de aviso e a publicação oficial, vale a publicação oficial e a regra aplicável ao caso. A planilha é uma ferramenta de organização e alerta, não uma certidão de prazo.</p>
+
+  <h2>3. O aviso profissional: sigilo, LGPD e teste seguro</h2>
+  <div class="guia-avatar aviso">
+    <img src="../assets/thiago-nao.webp" alt="Thiago com a mão levantada em gesto de parada, dizendo não" width="1376" height="1824">
+    <div>
+      <p><b>Publicação pode conter dado de cliente. Trate como sigilo profissional.</b></p>
+      <p>Antes de conectar a caixa real do escritório, confira os termos da ferramenta, a conta que será usada, quem terá acesso à planilha e se o uso combina com a política interna do escritório.</p>
+    </div>
+  </div>
+  <ul>
+    <li><b>Confira os termos e a privacidade.</b> Entenda quais dados o conector acessa, para que eles são usados e como desconectar depois.</li>
+    <li><b>Prefira a conta profissional.</b> Evite misturar caixa pessoal, caixa do escritório e planilha compartilhada sem controle de acesso.</li>
+    <li><b>Teste primeiro com e-mails fictícios.</b> Envie para você mesmo alguns exemplos inventados, rode o prompt e veja se processo, parte, ato e prazo saem nos lugares certos.</li>
+    <li><b>Revise cada linha.</b> A IA pode ler um e-mail fora do padrão, confundir uma data ou resumir mal um ato. A coluna Origem existe para você voltar ao e-mail e conferir.</li>
+    <li><b>Controle o compartilhamento.</b> Se a equipe for usar a planilha, compartilhe só com quem precisa e revise as permissões de tempos em tempos.</li>
+  </ul>
+  <p>Este guia ensina o cuidado, mas não substitui a avaliação de cada escritório sobre sigilo, LGPD, base legal, contrato com fornecedor e política de segurança da informação.</p>
+
+  <section class="passo" aria-labelledby="passo1">
+    <h2 id="passo1"><span class="passo-numero" aria-hidden="true">1</span>Conecte o Gmail e o Google Sheets no Claude</h2>
+    <p>A rota principal deste guia é o Claude, da Anthropic. O conector do Gmail está disponível em todos os planos, Free incluído, segundo a documentação oficial. O conector do Google Sheets é um conector separado do Drive e está em beta: o Claude cria e edita arquivos do Google a partir da conversa, e o arquivo aparece como um cartão no chat. Como a Anthropic não confirmou nas páginas oficiais se o conector do Sheets é liberado no plano Free, confira se ele aparece na sua conta. Os planos pagos destravam a rota completa, incluindo a tarefa agendada do passo 4.</p>
+    <p>Se você ainda não tem conta, crie a sua em claude.ai. Depois, conecte o Gmail e o Google Sheets uma única vez, prestando atenção em qual conta do Google você está conectando:</p>
+    <p><b>Conecte a conta do Google onde chegam as publicações, mesmo que ela seja diferente do e-mail da sua assinatura do Claude.</b> É essa caixa que o Claude vai ler, e é nessa conta que a planilha de prazos vai nascer. A assinatura do Claude pode estar em outro e-mail, pessoal ou do escritório, sem problema: o que manda na receita é a conta do Google conectada nos conectores.</p>
+    <ol>
+      <li>Abra <b>claude.ai</b> e entre na sua conta.</li>
+      <li>Abra <b>Customize</b> e depois <b>Connectors</b>. O endereço direto é claude.ai/customize/connectors.</li>
+      <li>Conecte o <b>Gmail</b> da conta do Google onde chegam as publicações, mesmo que seja diferente da conta da sua assinatura do Claude. Siga a tela de entrada do Google e confira qual conta está sendo conectada antes de confirmar.</li>
+      <li>Volte aos conectores e conecte o <b>Google Sheets</b>, que é um conector separado do Drive, da mesma conta do Google onde chegam as publicações, para a planilha nascer nessa conta. Se ele não aparecer na sua conta, veja o limite honesto logo abaixo.</li>
+      <li>Abra uma conversa nova e ligue os conectores nela: clique no <b>+</b> no canto inferior esquerdo da caixa de mensagem e ative o interruptor de <b>Connectors/Plugins</b>, com Gmail e Google Sheets ligados. Conectar uma vez não basta: cada conversa precisa do interruptor ligado.</li>
+      <li>Deixe o modo de permissão em <b>Manual</b> e a permissão das ferramentas em <b>Always ask</b>, ou seja, sempre perguntar. Fora do modo automático, cada ação em seu nome pede a sua aprovação explícita por padrão, e é assim que tem que ser com dado de cliente.</li>
+    </ol>
+    <p>Um limite honesto: o conector do Sheets está em beta. Se ele ainda não aparecer na sua conta, não force caminho alternativo com senha ou extensão desconhecida. Você pode montar a primeira planilha pedindo um arquivo para baixar e subir no Google Sheets na mão, avaliar um plano pago para destravar a rota completa ou usar uma das rotas alternativas no fim deste guia. E lembre: para o Claude criar a planilha direto no Google, peça uma planilha do Google pelo nome, como está no prompt 1, ou cole o link de uma planilha existente. Sem esse pedido, ele pode criar um arquivo para baixar.</p>
+  </section>
+
+  <section class="passo" aria-labelledby="passo2">
+    <h2 id="passo2"><span class="passo-numero" aria-hidden="true">2</span>Cole o prompt 1 e monte a planilha</h2>
+    <p>Abra uma conversa no Claude, confira se o interruptor de Connectors/Plugins está ligado no <b>+</b> da caixa de mensagem e cole o prompt abaixo inteiro. Não resuma. Cada regra dele existe para evitar um erro conhecido: inventar dado, duplicar linha, calcular prazo sem conferir ou mexer na caixa sem permissão.</p>
+    <pre><code>Leia os e-mails da minha caixa dos últimos 7 dias e encontre somente os e-mails de publicação e intimação judicial, de sistemas dos tribunais, do DJEN ou de serviço de recorte. Ignore propaganda, newsletter e aviso sem número de processo.
+
+Para cada publicação encontrada, extraia exatamente como está escrito no e-mail: data da publicação informada, número do processo, parte, tribunal e vara, ato resumido em uma frase, prazo como está escrito no texto, por exemplo prazo de 15 dias, e a referência do e-mail de origem, com remetente, data de recebimento e assunto.
+
+Regras que você não pode quebrar: nunca invente número de processo, data, parte, tribunal, ato ou prazo. Se alguma informação não estiver no e-mail, deixe a célula vazia e escreva não informado. Se algo estiver ambíguo ou ilegível, não chute: marque a linha com conferir no original e me avise. Não calcule data final de prazo. A coluna Prazo final só deve ser preenchida se a data final estiver escrita no e-mail. Nos outros casos, escreva a contar, porque quem conta o prazo sou eu.
+
+Crie uma planilha do Google chamada Controle de Prazos, no Google Sheets, com duas abas. Na aba Prazos, colunas nesta ordem: Data da publicação, Processo, Parte, Tribunal/Vara, Ato, Prazo final, Status, Responsável, Origem. Congele a primeira linha, ative filtro, formate Data da publicação e Prazo final como data quando houver data, e deixe o cabeçalho com fundo escuro e texto branco. A coluna Status começa com Novo e aceita somente: Novo, Em análise, Cumprido, Vencido, em lista suspensa. Use formatação condicional: linha com Prazo final vencido e Status diferente de Cumprido em vermelho claro; linha com Prazo final nos próximos 3 dias em amarelo claro.
+
+Na aba Resumo, mostre com fórmula ligada à aba Prazos: publicações dos últimos 7 dias, prazos com vencimento hoje, prazos vencidos em aberto e contagem por status. Nada digitado na mão nessa aba.
+
+Quando terminar, me mostre quantos e-mails de publicação você encontrou, quantas linhas criou, quais linhas ficaram com não informado ou conferir no original, as citações dos e-mails usados, com link quando houver, e o link da planilha. Não envie e-mail para ninguém, não responda nenhuma publicação e não apague nada da caixa.</code></pre>
+
+    <h3>O que cada bloco faz</h3>
+    <ul>
+      <li><b>Primeiro bloco, o filtro:</b> limita a leitura aos últimos 7 dias e só a e-mails de publicação e intimação com número de processo. Isso evita propaganda, newsletter e aviso genérico na planilha.</li>
+      <li><b>Segundo bloco, a extração:</b> diz exatamente quais campos copiar e pede a referência do e-mail de origem. Sem origem, você não consegue conferir rápido.</li>
+      <li><b>Terceiro bloco, as regras que não pode quebrar:</b> proíbe inventar, manda escrever não informado quando falta dado, manda marcar conferir no original quando há ambiguidade e proíbe calcular data final de prazo. Este é o bloco de segurança jurídica do prompt.</li>
+      <li><b>Quarto bloco, a estrutura da planilha:</b> o pedido diz planilha do Google pelo nome, porque é assim que o Claude cria o arquivo direto no Google Sheets, como cartão no chat, em vez de um arquivo para baixar. Depois, o bloco define nome, abas, ordem das colunas, filtro, cabeçalho congelado, lista suspensa de status e cores de alerta. Linha vencida em aberto fica vermelha. Prazo perto fica amarelo.</li>
+      <li><b>Quinto bloco, o resumo por fórmula:</b> a aba Resumo não é digitada na mão. Ela conta a partir da aba Prazos, então acompanha as atualizações.</li>
+      <li><b>Último bloco, o relatório e os limites:</b> pede quantos e-mails foram encontrados, quantas linhas foram criadas, quais linhas precisam de conferência, as citações dos e-mails usados e o link da planilha. As respostas do Claude incluem citações dos e-mails de origem, com link quando disponível, e é por elas que você confere rápido. Também proíbe enviar e-mail, responder publicação e apagar qualquer coisa da caixa.</li>
+    </ul>
+
+    <h3>O que você pode ajustar</h3>
+    <ul>
+      <li><b>Período:</b> troque últimos 7 dias por últimos 15 dias ou pelo período que faz sentido na primeira montagem. Período maior traz mais linhas e exige mais conferência.</li>
+      <li><b>Remetentes:</b> se o seu recorte chega sempre dos mesmos remetentes, acrescente os nomes ou domínios ao primeiro bloco. Isso melhora o filtro.</li>
+      <li><b>Status:</b> troque os status pelos nomes que a sua equipe já usa, por exemplo Novo, Distribuído, Em elaboração, Protocolado e Vencido. Mantenha um status claro para encerrado, para o alerta vermelho não gritar à toa.</li>
+      <li><b>Responsável:</b> se cada área cuida de um tribunal, peça para preencher Responsável somente quando a regra estiver escrita no prompt. Sem regra escrita, deixe em branco para distribuição manual.</li>
+    </ul>
+  </section>
+
+  <section class="passo" aria-labelledby="passo3">
+    <h2 id="passo3"><span class="passo-numero" aria-hidden="true">3</span>Confira o resultado linha por linha</h2>
+    <p>Quando a planilha nascer, não comemore ainda. Confira. É esta etapa que transforma uma planilha bonita em ferramenta confiável.</p>
+    <ol>
+      <li>Abra o link da planilha e entre na aba <b>Prazos</b>.</li>
+      <li>Compare a quantidade de linhas com o relatório que a IA mostrou. Se ela encontrou 12 e-mails e criou 11 linhas, pergunte qual ficou de fora e por quê.</li>
+      <li>Para cada linha, abra o e-mail indicado na coluna <b>Origem</b> e confira processo, parte, tribunal, vara, ato e data da publicação informada. Use também as citações que o Claude mostra na resposta, com link para o e-mail de origem quando houver: é o atalho oficial para voltar à fonte.</li>
+      <li>Confira a publicação oficial no DJEN ou no portal aplicável. Lembre: o e-mail de aviso é informativo.</li>
+      <li>Conte o prazo você mesmo, com dias úteis, feriados e suspensões do caso concreto. Depois preencha <b>Prazo final</b> com a data contada.</li>
+      <li>Troque o <b>Status</b> de Novo para Em análise quando a linha já tiver sido conferida, ou para o status que a sua equipe usa.</li>
+      <li>Preencha <b>Responsável</b> e confirme se a pessoa viu a linha.</li>
+      <li>Veja a aba <b>Resumo</b> e confira se os números batem com a aba Prazos.</li>
+    </ol>
+    <h3>O que fazer com os avisos da planilha</h3>
+    <ul>
+      <li><b>Não informado:</b> o dado não estava no e-mail ou a IA não conseguiu extrair. Abra o original. Se estiver lá, corrija a célula e, se o erro se repetir, ajuste o prompt com um exemplo do formato do seu recorte.</li>
+      <li><b>Conferir no original:</b> havia ambiguidade. Não trate a linha como pronta. Leia a publicação oficial e só então complete os campos.</li>
+      <li><b>A contar:</b> a data final ainda não foi contada por você. Enquanto estiver assim, o alerta de cor não substitui a sua contagem.</li>
+      <li><b>Linha duplicada:</b> apague a duplicada depois de confirmar que processo e data da publicação são os mesmos. Depois reforce no prompt 2 a chave de não duplicar.</li>
+      <li><b>Publicação que não entrou:</b> veja se o e-mail tinha número de processo, se estava fora do período pedido ou se o remetente é novo. Ajuste o filtro e rode de novo em uma conversa de teste.</li>
+    </ul>
+    <p>Se precisar corrigir pela conversa, peça de forma específica. Por exemplo: corrija a linha do processo tal, campo Parte, para o nome exatamente como está no e-mail de origem, e me mostre a linha antes e depois. Pedido específico corrige sem bagunçar o resto.</p>
+  </section>
+
+  <section class="passo" aria-labelledby="passo4">
+    <h2 id="passo4"><span class="passo-numero" aria-hidden="true">4</span>Cole o prompt 2 e vire automação diária</h2>
+    <p>Só ligue a automação depois que a primeira planilha estiver conferida. Aqui mora o limite de plano mais importante do guia: tarefa agendada é recurso dos planos pagos do Claude, Pro, Max, Ultra, Team e Enterprise, no Claude Cowork e na nova experiência do Claude. Ela roda de forma remota, mesmo com o computador dormindo, e pode usar as ferramentas conectadas. O plano Free não tem tarefa agendada. Para quem está no Free, a alternativa honesta vem logo depois do prompt: a rotina da manhã, colando o mesmo prompt na mão.</p>
+    <p>Nos planos pagos, crie a tarefa de um destes jeitos: digite <b>/schedule</b> dentro de uma tarefa do Cowork, ou abra <b>Scheduled</b> na barra lateral esquerda, em claude.ai/scheduled-task. Cole o prompt abaixo como a instrução da tarefa, com Gmail e Google Sheets ligados.</p>
+    <pre><code>Transforme a tarefa da planilha Controle de Prazos em automação: toda manhã às 8h, leia os e-mails de publicação e intimação judicial que chegaram desde a última execução e adicione na aba Prazos somente as publicações novas.
+
+Antes de adicionar, compare com as linhas que já existem usando a chave número do processo mais data da publicação. Se a publicação já estiver na planilha, não duplique a linha. Se o mesmo processo tiver publicação nova em outra data, crie linha nova normalmente.
+
+Valem as mesmas regras: nunca invente número de processo, data, parte, tribunal, ato ou prazo. Informação ausente vira célula vazia com não informado. Ambiguidade vira conferir no original, sem chute. Não calcule data final de prazo: Prazo final só com data escrita no e-mail, nos outros casos escreva a contar. Status das linhas novas começa com Novo.
+
+Depois de atualizar, me envie um resumo curto do dia: quantas publicações novas entraram, quais prazos vencem hoje, quais estão vencidos em aberto e quais linhas ficaram marcadas para conferir. Se não houver publicação nova, me avise mesmo assim, em uma frase. Não envie e-mail para ninguém, não responda nenhuma publicação, não altere linha antiga sem me perguntar e não apague nada da caixa.</code></pre>
+    <h3>O que cada bloco faz</h3>
+    <ul>
+      <li><b>Primeiro bloco, o agendamento:</b> define o horário, toda manhã às 8h, e o recorte, somente publicações que chegaram desde a última execução.</li>
+      <li><b>Segundo bloco, a chave de não duplicar:</b> processo mais data da publicação. Mesmo processo em outra data é publicação nova e merece linha nova. Mesmo processo na mesma data, já lançado, não entra de novo.</li>
+      <li><b>Terceiro bloco, as mesmas regras:</b> nada de inventar, nada de chutar e nada de calcular data final. A automação herda os limites da montagem manual.</li>
+      <li><b>Último bloco, o resumo e os limites:</b> você recebe o que entrou, o que vence hoje, o que está vencido e o que precisa de conferência. Mesmo sem publicação nova, recebe um aviso curto. E a IA continua proibida de enviar e-mail, responder publicação, alterar linha antiga sem perguntar e apagar qualquer coisa.</li>
+    </ul>
+    <p>Um cuidado com a aprovação: se uma ferramenta estiver em Always ask, a execução agendada pode parar esperando a sua resposta. Isso protege você, mas atrasa a automação. Nos primeiros dias, acompanhe a execução das 8h de perto, aprove o que estiver certo e só ajuste a permissão com consciência do que está liberando. Nunca libere envio de e-mail ou exclusão no automático.</p>
+    <h3>Está no plano Free? A rotina da manhã</h3>
+    <p>Sem tarefa agendada, a receita continua de pé com dois minutos de manhã. Abra uma conversa no Claude, ligue Gmail e Google Sheets no <b>+</b> da caixa de mensagem e cole o prompt 2 trocando só a primeira frase por esta: execute agora a atualização da planilha Controle de Prazos, lendo os e-mails de publicação e intimação judicial que chegaram desde ontem. O resto do prompt fica igual, com a chave de não duplicar e todas as regras. Deixe o prompt salvo em um bloco de notas ou documento de prompts do escritório, para colar sem redigitar. É menos mágico do que a automação, mas é honesto, funciona no Free dentro do limite de uso e mantém você no comando.</p>
+    <p>Para mudar o horário da tarefa agendada, edite a tarefa em Scheduled ou peça o novo horário na criação, por exemplo 7h30, antes da primeira reunião. Para pausar nas férias ou em recesso, pause a tarefa em Scheduled e confira a confirmação. Para retomar, reative e confira a primeira execução com atenção redobrada, porque pode haver acúmulo de publicações.</p>
+    <p>Nos primeiros dias, trate o resumo das 8h como um lembrete para conferir, não como verdade final. Abra a planilha, veja as linhas novas, confira no original e conte os prazos.</p>
+  </section>
+
+  <h2>5. Melhorando a planilha sem perder o controle</h2>
+  <ul>
+    <li><b>Responsável por área:</b> crie uma regra escrita, por exemplo tribunal trabalhista vai para uma pessoa e tribunal estadual vai para outra. Peça para a IA preencher Responsável só quando a regra couber sem dúvida.</li>
+    <li><b>Filtro por tribunal:</b> use o filtro da aba Prazos para ver só um tribunal, só um responsável ou só status Novo. É o jeito mais rápido de distribuir a manhã.</li>
+    <li><b>Gráfico no Resumo:</b> depois que os números estiverem confiáveis, peça um gráfico simples de prazos por status ou por tribunal. Gráfico bonito com dado errado só enfeita o erro, então a ordem é conferir primeiro.</li>
+    <li><b>Compartilhamento com a equipe:</b> compartilhe a planilha no Google Sheets somente com quem precisa ver ou editar. Quem só consulta não precisa de permissão de edição.</li>
+    <li><b>Cópia de segurança:</b> de tempos em tempos, faça uma cópia da planilha ou exporte uma versão. Automação boa também precisa de plano de volta.</li>
+  </ul>
+
+  <h2>6. Rotas alternativas, com custo honesto</h2>
+  <p>A receita principal usa o Claude porque o conector do Gmail está em todos os planos, as citações dos e-mails ajudam a conferir e a tarefa agendada dos planos pagos roda mesmo com o computador dormindo. Mas existem outras rotas. Entenda o preço e o limite de cada uma antes de escolher.</p>
+  <ul>
+    <li><b>Muse, da Meta:</b> agente pessoal que chegou ao Brasil em 03/12/2026, em português, para maiores de 18 anos, no aplicativo para iOS e Android, em muse.ai e no WhatsApp, segundo o anúncio oficial da Meta. Conecta Gmail e Google Sheets em Configurações, Conectores, com permissões em Sempre perguntar, e aceita tarefa agendada na conversa. O custo honesto: começo gratuito com limite de uso e planos pagos opcionais para mais uso. Não é uso ilimitado grátis, e as experiências de conectores podem ser liberadas aos poucos, então confira se Gmail e Google Sheets já aparecem na sua conta. Quem recebeu um código de indicação pode resgatá-lo nas primeiras 48 horas após entrar: o código da casa é JENV32, em Configurações e Resgatar token no aplicativo, ou Configurações, Geral, Uso e Resgatar código de convite em muse.ai.</li>
+    <li><b>Gemini, Tarefas:</b> a cobertura do lançamento diz que o recurso foi liberado de graça no Brasil em 02/12/2026. A ajuda oficial do Google confirma os requisitos: 18 anos ou mais, conta pessoal do Google e Histórico ativado, e diz que por enquanto não funciona com conta escolar ou de trabalho. O caminho é gemini.google.com ou o aplicativo do Gemini, em Tarefas, acima da caixa de texto. Para caixa de escritório com dado de cliente, a exigência de conta pessoal é um problema profissional sério.</li>
+    <li><b>Gemini dentro do Sheets:</b> o recurso Build, que cria e edita planilha a partir de um pedido, exige plano elegível do Google Workspace ou plano Google AI, segundo a ajuda oficial. Conta pessoal pode conseguir usar Canvas e Build até três vezes por mês. O caminho é abrir o Google Sheets no computador, usar o painel lateral Build, digitar o pedido, revisar o plano e adicionar fontes. É nativo do Google, mas o plano manda no acesso.</li>
+  </ul>
+  <p>Resumo da escolha: Claude para a rota principal deste guia, com citações e, nos planos pagos, tarefa agendada remota. Muse para quem prefere o agente da Meta no aplicativo e no WhatsApp, aceitando o limite do começo gratuito. Gemini para quem já vive no Google e aceita os limites de conta e plano. Em qualquer rota, as regras de não inventar, não calcular prazo e conferir no original continuam valendo.</p>
+
+  <h2>7. Limites honestos</h2>
+  <ul>
+    <li><b>O conector do Sheets está em beta.</b> Ele é separado do Drive e pode não aparecer em toda conta. A Anthropic não confirmou nas páginas oficiais se ele é liberado no plano Free, então confira na sua conta antes de prometer a receita para a equipe. Os planos pagos destravam a rota completa. A barra lateral Claude for Google Workspace também é beta e dos planos pagos.</li>
+    <li><b>Tarefa agendada é dos planos pagos.</b> Pro, Max, Ultra, Team e Enterprise têm o recurso no Cowork e na nova experiência do Claude. O Free não tem: nele, a rotina é colar o prompt 2 na mão toda manhã.</li>
+    <li><b>Grátis tem limite de uso.</b> O plano Free tem uso limitado a cada 5 horas e por semana, com conectar aplicativos incluído. A primeira montagem pode caber, mas caixa cheia e uso diário podem pedir plano pago. O Pro custa US$ 20 por mês no mensal ou US$ 17 por mês no anual, US$ 200 de uma vez, sem impostos. Confira o preço local na tela de pagamento.</li>
+    <li><b>Aprovação pode pausar a automação.</b> Fora do modo automático, ação em seu nome pede aprovação explícita por padrão. Se a ferramenta estiver em Always ask, a execução agendada pode esperar a sua resposta. Segurança e pontualidade precisam de equilíbrio consciente.</li>
+    <li><b>Peça planilha do Google pelo nome.</b> Sem pedir arquivo do Google pelo nome ou colar o link, o Claude pode criar um arquivo para baixar em vez da planilha no Sheets. No Sheets, ele escreve fórmulas, tabelas dinâmicas, gráficos nativos e novas abas, e o arquivo aparece como cartão no chat.</li>
+    <li><b>E-mail fora do padrão pode falhar.</b> Recorte com imagem, PDF sem texto, assunto estranho ou corpo cortado pode gerar não informado ou conferir no original. Isso é melhor do que inventar, mas exige a sua leitura.</li>
+    <li><b>A IA não conta o seu prazo.</b> Ela organiza e alerta. A contagem, com publicação oficial, dias úteis, feriados e suspensões, é sua.</li>
+    <li><b>Planilha não é protocolo.</b> Status Cumprido na planilha não prova cumprimento. Guarde o comprovante no sistema do escritório.</li>
+    <li><b>Não deixe a IA agir sozinha.</b> Enviar e-mail, responder publicação, alterar linha antiga e apagar mensagem ficam fora da automação.</li>
+  </ul>
+
+  <h2>8. Deu certo? Confira</h2>
+  <div class="guia-avatar ok">
+    <img src="../assets/thiago-joinha.webp" alt="Thiago sorrindo e fazendo joinha" width="1376" height="1824">
+    <div>
+      <p><b>Se tudo isso estiver acontecendo, deu certo.</b></p>
+      <ul>
+        <li>A planilha Controle de Prazos existe no seu Google Sheets, com as abas Prazos e Resumo.</li>
+        <li>Cada publicação virou uma linha, com processo, parte, tribunal, ato, status e origem.</li>
+        <li>Linha vencida em aberto fica vermelha e prazo perto fica amarelo, depois que você preenche a data final contada.</li>
+        <li>Toda manhã, o resumo chega com publicações novas, prazos de hoje, vencidos e linhas para conferir, pela tarefa agendada nos planos pagos ou pela sua rotina de colar o prompt 2 no Free.</li>
+        <li>Você continua conferindo a publicação oficial e contando o prazo. A IA só tirou a digitação da sua frente.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>9. E se travar?</h2>
+  <ul>
+    <li><b>O conector Gmail ou Google Sheets não aparece.</b> Confira se você está em Customize, Connectors, em claude.ai/customize/connectors, na conta certa. O Gmail está em todos os planos, Free incluído. O Sheets está em beta e pode não aparecer em toda conta: se não aparecer, avalie plano pago para a rota completa ou uma rota alternativa deste guia, sem forçar senha ou extensão desconhecida.</li>
+    <li><b>Conectei, mas o Claude diz que não acessa o e-mail.</b> Quase sempre é o interruptor da conversa: clique no <b>+</b> no canto inferior esquerdo da caixa de mensagem e ligue Connectors/Plugins, com Gmail e Google Sheets ativados. Conectar uma vez não liga todas as conversas.</li>
+    <li><b>Conectei a conta errada.</b> Desconecte o Gmail e o Google Sheets em Customize, Connectors e conecte de novo escolhendo a conta do Google onde chegam as publicações, mesmo que seja diferente da conta da sua assinatura do Claude. Confira a conta mostrada na tela de entrada do Google antes de confirmar: é essa caixa que será lida, e é nela que a planilha nasce.</li>
+    <li><b>Veio arquivo para baixar, não planilha do Google.</b> Peça de novo dizendo planilha do Google pelo nome, como no prompt 1, ou cole o link de uma planilha existente do Sheets e peça para trabalhar nela. O arquivo do Google aparece como cartão no chat.</li>
+    <li><b>A planilha nasceu vazia.</b> Veja se havia publicação nos últimos 7 dias, se os e-mails tinham número de processo e se o remetente é de tribunal, DJEN ou recorte. Aumente o período no prompt ou nomeie os remetentes.</li>
+    <li><b>Duplicou linha.</b> Confirme se processo e data da publicação são iguais, apague a duplicada e reforce a chave de não duplicar no prompt 2. Se o mesmo processo teve publicação em outra data, não é duplicidade.</li>
+    <li><b>O prazo veio errado ou calculado.</b> Apague a data final que a IA não deveria ter calculado, volte para a contar e reforce a regra: Prazo final só com data escrita no e-mail. Depois conte você mesmo na publicação oficial.</li>
+    <li><b>Veio muito não informado.</b> Abra dois ou três e-mails de origem pelas citações da resposta e veja o padrão. Se o dado está em imagem ou PDF, a extração pode falhar. Ajuste o prompt com os nomes dos campos do seu recorte ou trate esses casos manualmente.</li>
+    <li><b>Não acho onde agendar.</b> Tarefa agendada é dos planos pagos, no Claude Cowork e na nova experiência do Claude: digite /schedule em uma tarefa do Cowork ou abra Scheduled na barra lateral esquerda, em claude.ai/scheduled-task. No Free, esse caminho não existe: use a rotina da manhã colando o prompt 2.</li>
+    <li><b>A automação não rodou ou parou no meio.</b> Confira se a tarefa continua ativa em Scheduled, se os conectores seguem ligados e se alguma aprovação ficou pendente, porque ferramenta em Always ask pode fazer a execução esperar a sua resposta. Aprove o que estiver certo e rode uma vez manualmente para observar o relatório.</li>
+    <li><b>Bateu o limite do plano gratuito.</b> O Free tem uso limitado a cada 5 horas e por semana. Reduza o período da leitura, rode a atualização uma vez por dia e considere o Pro se a caixa for grande. Não tente contornar limite com conta de cliente ou senha compartilhada.</li>
+    <li><b>Quero desligar tudo.</b> Pause ou apague a tarefa em Scheduled, depois desconecte Gmail e Google Sheets em Customize, Connectors. A planilha continua sua no Google Sheets.</li>
+  </ul>
+
+  <h2>10. Checklist final de 1 minuto</h2>
+  <ul>
+    <li>Gmail e Google Sheets conectados na conta profissional certa, em Customize, Connectors.</li>
+    <li>Interruptor Connectors/Plugins ligado na conversa, no + da caixa de mensagem.</li>
+    <li>Modo Manual e ferramentas em Always ask, sempre perguntar.</li>
+    <li>Prompt 1 colado inteiro, sem resumir as regras.</li>
+    <li>Planilha conferida linha por linha no e-mail de origem.</li>
+    <li>Publicação oficial conferida e prazo contado por você.</li>
+    <li>Prazo final preenchido só depois da sua contagem.</li>
+    <li>Status e responsável atualizados.</li>
+    <li>Prompt 2 como tarefa agendada nos planos pagos, ou salvo para a rotina da manhã no Free, só depois da primeira conferência.</li>
+    <li>Resumo das 8h chegando, ou gerado na rotina da manhã, e sendo lido como alerta, não como verdade final.</li>
+    <li>Compartilhamento da planilha revisado e cópia de segurança feita.</li>
+  </ul>
+
+  <h2>11. Fontes oficiais</h2>
+  <ul>
+    <li><a href="https://claude.com/docs/connectors/google/gmail" rel="noopener">Anthropic, documentação oficial do conector Gmail do Claude</a></li>
+    <li><a href="https://support.claude.com/en/articles/10166901-use-google-workspace-connectors" rel="noopener">Anthropic, ajuda oficial dos conectores do Google Workspace no Claude</a></li>
+    <li><a href="https://claude.com/blog/claude-now-works-in-google-docs-sheets-and-slides" rel="noopener">Anthropic, Claude no Google Docs, Sheets e Slides, anúncio oficial</a></li>
+    <li><a href="https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork" rel="noopener">Anthropic, ajuda oficial das tarefas agendadas no Claude Cowork</a></li>
+    <li><a href="https://claude.com/pricing" rel="noopener">Anthropic, página oficial de planos e preços do Claude, conferida em 12/12/2026</a></li>
+    <li><a href="https://about.fb.com/br/news/2026/12/muse-chega-ao-brasil-conectado-as-marcas-que-fazem-parte-do-dia-a-dia-dos-brasileiros/" rel="noopener">Meta, Muse chega ao Brasil, anúncio oficial de 03/12/2026, rota alternativa</a></li>
+    <li><a href="https://www.meta.com/help/subscriptions/1021145227643680/" rel="noopener">Meta, ajuda sobre assinaturas e planos, rota alternativa</a></li>
+    <li><a href="https://support.google.com/gemini/answer/17094507?hl=pt-BR" rel="noopener">Google, ajuda oficial das Tarefas do Gemini, rota alternativa</a></li>
+    <li><a href="https://support.google.com/docs/answer/16959434" rel="noopener">Google, ajuda oficial do Build no Google Sheets, rota alternativa</a></li>
+    <li><a href="https://support.google.com/docs/answer/14356410" rel="noopener">Google, ajuda oficial do Gemini no Sheets, rota alternativa</a></li>
+    <li><a href="https://support.google.com/docs/answer/13952129" rel="noopener">Google, planos elegíveis para recursos do Gemini nos aplicativos, rota alternativa</a></li>
+    <li><a href="https://atos.cnj.jus.br/atos/detalhar/5691" rel="noopener">CNJ, Resolução nº 455/2022 com alterações, incluindo a Resolução nº 569/2024</a></li>
+    <li><a href="https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11419.htm" rel="noopener">Planalto, Lei nº 11.419/2006, processo judicial eletrônico</a></li>
+    <li><a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm" rel="noopener">Planalto, Lei nº 13.105/2015, Código de Processo Civil</a></li>
+  </ul>
+  <p>Este guia explica o assunto em linguagem simples. Para o detalhe técnico e jurídico, consulte as fontes oficiais acima e confira a regra aplicável ao seu caso concreto.</p>
+</main>
+<footer>Pai Tech BR (@paitechbr). Conteúdo informativo e independente, produzido a título pessoal. Não substitui orientação profissional.</footer>
+</body>
+</html>
