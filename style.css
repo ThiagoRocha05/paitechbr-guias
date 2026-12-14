@@ -172,3 +172,9 @@ footer {
   .guia-avatar { flex-direction: column; }
   .guia-avatar img { width: 150px; }
 }
+
+/* Páginas de série: várias seções de post por página */
+section[id] { scroll-margin-top: 16px; }
+.passo h3 { display: inline; margin: 0; }
+.passo h3 .passo-numero { margin-right: 12px; }
+.resumo h3 { margin-top: 16px; }
