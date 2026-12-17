@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Caixa de Ferramentas: guia da série | Guias do Pai Tech BR</title>
-<meta name="description" content="Guia da série Caixa de Ferramentas do @paitechbr: agentes de IA (Muse, Claude Duet e ChatGPT Dots), como ativar as Habilidades do Claude e 4 habilidades prontas para advogado.">
+<meta name="description" content="Guia da série Caixa de Ferramentas do @paitechbr: Freefall para comandar o computador por voz com segurança, agentes de IA, como ativar as Habilidades do Claude e 4 habilidades prontas para advogado.">
 <meta property="og:title" content="Caixa de Ferramentas: guia da série">
-<meta property="og:description" content="Guia da série Caixa de Ferramentas do @paitechbr: agentes de IA (Muse, Claude Duet e ChatGPT Dots), como ativar as Habilidades do Claude e 4 habilidades prontas para advogado.">
+<meta property="og:description" content="Guia da série Caixa de Ferramentas do @paitechbr: Freefall para comandar o computador por voz com segurança, agentes de IA, como ativar as Habilidades do Claude e 4 habilidades prontas para advogado.">
 <meta property="og:image" content="../assets/thiago-apontando.webp">
 <link rel="icon" href="../assets/logo.png">
 <link rel="stylesheet" href="../style.css">
@@ -20,15 +20,93 @@
 <nav class="breadcrumb" aria-label="Você está aqui"><a href="../index.html">← Todos os guias</a></nav>
 <main id="conteudo">
   <h1>Caixa de Ferramentas: <em>IA que trabalha do seu jeito</em></h1>
-  <p class="meta">Guias da série Caixa de Ferramentas do @paitechbr. Cada post vira uma seção desta página. Atualizado em 14/12/2026, com as informações da central de ajuda oficial do Claude.</p>
+  <p class="meta">Guias da série Caixa de Ferramentas do @paitechbr. Cada post vira uma seção desta página. Atualizado em 17/12/2026, com fontes oficiais do Freefall e da OpenAI.</p>
   <div class="tl">
     <p><b>Nesta página</b></p>
     <ul>
+      <li><a href="#freefall-voz">Você fala, a IA clica: Freefall com trava de segurança</a> (post de 17/12)</li>
       <li><a href="#agentes-de-ia">Agentes de IA: o que Muse, Claude Duet e ChatGPT Dots já fazem por você</a> (post de 15/12)</li>
       <li><a href="#como-ativar-habilidades">Como ativar e subir uma Habilidade (base para os posts da série)</a></li>
       <li><a href="#habilidades-para-advogado">4 Habilidades prontas para advogado</a> (post de 18/12)</li>
     </ul>
   </div>
+  <section id="freefall-voz" aria-labelledby="freefall-voz-titulo">
+  <h2 id="freefall-voz-titulo">Você fala, a IA clica: Freefall com trava de segurança</h2>
+  <p class="meta">Post do @paitechbr de 17/12/2026. As telas do Reel são ilustrativas. Não testamos o Freefall em um Mac nesta produção, então siga a fonte oficial e comece pelo modo de teste.</p>
+  <div class="resumo">
+    <h3>Resumo: o que você vai conseguir</h3>
+    <p>Você vai entender o que o Freefall faz, quem pode testar hoje, quanto pode custar e como fazer o primeiro teste sem entregar a tela inteira no impulso.</p>
+    <ul>
+      <li><b>Tempo:</b> cerca de 10 minutos para ler e preparar o primeiro teste.</li>
+      <li><b>Nível:</b> intermediário. Exige atenção com permissões de tela, acessibilidade e microfone.</li>
+      <li><b>Você vai precisar de:</b> Mac com Apple silicon e macOS 14 ou mais novo para a experiência principal. Windows e Linux ainda estão em prévia.</li>
+      <li><b>Custo:</b> o aplicativo é aberto, com licença MIT. O modelo escolhido pode custar por API, plano ou uso local. Não é promessa de uso ilimitado.</li>
+    </ul>
+  </div>
+  <section class="passo" aria-labelledby="freefall-passo1">
+    <h3 id="freefall-passo1"><span class="passo-numero" aria-hidden="true">1</span>Entenda o fato antes da empolgação</h3>
+    <p>A OpenAI lançou o Skydive no aplicativo do ChatGPT para macOS. Ele transforma voz ou texto em cliques, digitação e navegação em aplicativos. O acesso começou por usuários Pro fora do Espaço Econômico Europeu, Reino Unido e Suíça, e por usuários Business Premium no mundo todo, consumindo o limite semanal existente.</p>
+    <p>O Freefall é um projeto aberto que faz a mesma ideia com escolha de modelo: OpenAI, Anthropic, Google Gemini, OpenRouter ou modelo local. Ele também expõe um servidor MCP para Claude Code, Codex e Cursor. Em 17/12/2026, o repositório já passava de 24 mil estrelas no GitHub.</p>
+  </section>
+  <section class="passo" aria-labelledby="freefall-passo2">
+    <h3 id="freefall-passo2"><span class="passo-numero" aria-hidden="true">2</span>Baixe só da fonte oficial</h3>
+    <ol>
+      <li>Abra o repositório oficial: <a href="https://github.com/walidboulanouar/freefall" rel="noopener">github.com/walidboulanouar/freefall</a>.</li>
+      <li>Confira sistema compatível, licença, última atualização e avisos de segurança.</li>
+      <li>Baixe somente da página oficial de lançamentos do projeto. Projeto que explode de um dia para o outro atrai cópia falsa.</li>
+      <li>Se o sistema avisar que o aplicativo não tem assinatura, pare e confira a origem e o arquivo antes de decidir. No Windows, a prévia ainda não tem assinatura.</li>
+    </ol>
+  </section>
+  <section class="passo" aria-labelledby="freefall-passo3">
+    <h3 id="freefall-passo3"><span class="passo-numero" aria-hidden="true">3</span>Primeiro teste sem clicar</h3>
+    <ol>
+      <li>Feche documento sigiloso, gerenciador de senhas, banco, e-mail pessoal e notificações.</li>
+      <li>Escolha o modo Demo, que não pede chave.</li>
+      <li>Use o Dry-run. Ele planeja e mostra onde clicaria, sem clicar.</li>
+      <li>Observe se ele entendeu a tarefa e se apontou para o lugar certo. Se errar no ensaio, não avance para o modo real.</li>
+    </ol>
+  </section>
+  <section class="passo" aria-labelledby="freefall-passo4">
+    <h3 id="freefall-passo4"><span class="passo-numero" aria-hidden="true">4</span>Escolha modelo, custo e permissões</h3>
+    <p>Modelo na nuvem pode receber tela e voz para trabalhar. Modelo local reduz essa exposição, mas exige computador capaz e configuração. Antes de colar qualquer chave, confira preço, limite e política do provedor.</p>
+    <p>As permissões são fortes: gravação de tela para enxergar, acessibilidade para clicar e digitar, microfone para ouvir. Conceda somente se você entendeu o motivo de cada uma e sabe revogar depois nas configurações do sistema.</p>
+  </section>
+  <section class="passo" aria-labelledby="freefall-passo5">
+    <h3 id="freefall-passo5"><span class="passo-numero" aria-hidden="true">5</span>Comece por tarefa boba e reversível</h3>
+    <ol>
+      <li>Peça uma coisa simples, como abrir uma pasta de modelos.</li>
+      <li>Dê um comando por vez e confira o resultado.</li>
+      <li>Mantenha a trava ligada. Antes de enviar, apagar, pagar ou digitar senha, ele deve pedir confirmação.</li>
+      <li>Se algo sair do rumo, aperte Esc duas vezes para parar.</li>
+      <li>Só depois teste preencher campo repetido em um modelo, sempre revisando antes de salvar ou enviar.</li>
+    </ol>
+  </section>
+  <h3>Uso seguro no escritório</h3>
+  <ul>
+    <li><b>Pode ajudar:</b> abrir modelo, localizar pasta, preencher campo repetido, organizar arquivo e preparar rascunho para revisão.</li>
+    <li><b>Nunca delegue:</b> protocolar, enviar petição, assinar, pagar, apagar arquivo, digitar senha ou mexer em processo sigiloso sem supervisão.</li>
+    <li><b>Regra prática:</b> se a ação não pode ser desfeita com calma, ela não entra no piloto automático.</li>
+  </ul>
+  <h3>Limites honestos</h3>
+  <ul>
+    <li>É um projeto muito novo. Pode ter erro, mudar rápido e quebrar em atualização.</li>
+    <li>Windows ainda é prévia sem assinatura. Para a maioria das pessoas no Windows, o certo hoje é acompanhar, não instalar no impulso.</li>
+    <li>O aplicativo ser grátis não torna o modelo grátis. Confira o custo da sua escolha.</li>
+    <li>Quem enxerga a tela pode enxergar o que você esqueceu aberto. Privacidade começa antes do primeiro comando.</li>
+  </ul>
+  <div class="guia-avatar ok">
+    <img src="../assets/thiago-joinha.webp" alt="Thiago sorrindo e fazendo joinha" width="1376" height="1824">
+    <div>
+      <p><b>Deu certo se</b> você consegue explicar a diferença entre testar no Dry-run e deixar a IA clicar de verdade, e sabe qual tarefa repetitiva testaria primeiro sem risco.</p>
+    </div>
+  </div>
+  <h3>Fontes</h3>
+  <ul>
+    <li><a href="https://github.com/walidboulanouar/freefall" rel="noopener">Freefall, repositório oficial no GitHub</a></li>
+    <li><a href="https://openai.com/index/meet-skydive/" rel="noopener">OpenAI, Meet Skydive</a></li>
+    <li><a href="https://help.openai.com/en/articles/12642688-chatgpt-rate-card-for-plus-pro-and-business" rel="noopener">OpenAI, limites e créditos do Skydive</a></li>
+  </ul>
+  </section>
   <section id="agentes-de-ia" aria-labelledby="agentes-de-ia-titulo">
   <h2 id="agentes-de-ia-titulo">Agentes de IA: o que Muse, Claude Duet e ChatGPT Dots já fazem por você</h2>
   <p class="meta">Post do @paitechbr de 15/12/2026.</p>
