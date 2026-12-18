@@ -20,16 +20,95 @@
 <nav class="breadcrumb" aria-label="Você está aqui"><a href="../index.html">← Todos os guias</a></nav>
 <main id="conteudo">
   <h1>Caixa de Ferramentas: <em>IA que trabalha do seu jeito</em></h1>
-  <p class="meta">Guias da série Caixa de Ferramentas do @paitechbr. Cada post vira uma seção desta página. Atualizado em 17/12/2026, com fontes oficiais do Freefall e da OpenAI.</p>
+  <p class="meta">Guias da série Caixa de Ferramentas do @paitechbr. Cada post vira uma seção desta página. Atualizado em 18/12/2026, com fontes oficiais do Claude, do Freefall e da OpenAI.</p>
   <div class="tl">
     <p><b>Nesta página</b></p>
     <ul>
+      <li><a href="#claude-sheets-gratis">Planilha de prazos grátis no Claude: o teste de desconfiança</a> (post de 18/12)</li>
       <li><a href="#freefall-voz">Você fala, a IA clica: Freefall com trava de segurança</a> (post de 17/12)</li>
       <li><a href="#agentes-de-ia">Agentes de IA: o que Muse, Claude Duet e ChatGPT Dots já fazem por você</a> (post de 15/12)</li>
       <li><a href="#como-ativar-habilidades">Como ativar e subir uma Habilidade (base para os posts da série)</a></li>
       <li><a href="#habilidades-para-advogado">4 Habilidades prontas para advogado</a> (post de 18/12)</li>
     </ul>
   </div>
+  <section id="claude-sheets-gratis" aria-labelledby="claude-sheets-gratis-titulo">
+  <h2 id="claude-sheets-gratis-titulo">Planilha de prazos grátis no Claude: o teste de desconfiança</h2>
+  <p class="meta">Post do @paitechbr de 18/12/2026. A planilha do Reel usa dados fictícios e é ilustrativa. Informações conferidas na central de ajuda oficial do Claude em 18/12/2026.</p>
+  <div class="resumo">
+    <h3>Resumo: o que você vai conseguir</h3>
+    <p>Você vai montar um controle de prazos dentro do Claude, pedindo em português, e vai testar se a conta da planilha está certa antes de confiar nela.</p>
+    <ul>
+      <li><b>Tempo:</b> cerca de 5 minutos para o teste com dados fictícios.</li>
+      <li><b>Nível:</b> iniciante. Se você sabe copiar e colar, consegue.</li>
+      <li><b>Você vai precisar de:</b> uma conta no Claude, pelo navegador, pelo aplicativo de computador ou pelo celular.</li>
+      <li><b>Custo:</b> o Claude Sheets está chegando a todos os planos, inclusive o gratuito. O uso conta nos limites do seu plano, como qualquer conversa.</li>
+    </ul>
+  </div>
+  <section class="passo" aria-labelledby="sheets-passo1">
+    <h3 id="sheets-passo1"><span class="passo-numero" aria-hidden="true">1</span>Veja se já chegou para você</h3>
+    <p>O Claude Sheets saiu do beta, mas a liberação é em etapas. Se ainda não apareceu na sua conta, não é erro seu: é só esperar alguns dias.</p>
+    <ol>
+      <li>Abra a aba <b>Artefatos</b> do Claude e procure o bloco <b>Sheets</b>.</li>
+      <li>Ou simplesmente peça uma planilha em uma conversa nova. Se o recurso já chegou, o Claude monta a planilha ali mesmo.</li>
+      <li>No plano Team ele já vem ligado. No Enterprise, o administrador da empresa pode manter desligado.</li>
+    </ol>
+  </section>
+  <section class="passo" aria-labelledby="sheets-passo2">
+    <h3 id="sheets-passo2"><span class="passo-numero" aria-hidden="true">2</span>Peça a planilha com dados fictícios</h3>
+    <p>Abra uma conversa nova e cole o pedido abaixo inteiro. Nada de nome de cliente de verdade nesta fase.</p>
+    <pre><code>Crie uma planilha de controle de prazos com dados fictícios. Colunas: cliente, tarefa, data limite, responsável e situação. Linhas de exemplo: Cliente A, protocolar petição, próxima sexta, Ana, pendente. Cliente B, enviar proposta de honorários, amanhã, Bruno, em andamento. Cliente C, revisar contrato, daqui a 10 dias, Ana, pendente. Adicione filtro por responsável e por situação. No topo, mostre quantos prazos vencem nos próximos 7 dias, com a fórmula visível na célula.</code></pre>
+    <p>Confira se a coluna de data limite traz datas de verdade, como 25/12/2026. Se aparecer texto, como "amanhã" ou "sexta", peça: "Transforme a coluna data limite em datas reais". Com texto no lugar de data, nenhuma fórmula consegue contar prazo.</p>
+  </section>
+  <section class="passo" aria-labelledby="sheets-passo3">
+    <h3 id="sheets-passo3"><span class="passo-numero" aria-hidden="true">3</span>Faça o teste de desconfiança</h3>
+    <ol>
+      <li>Clique na célula da contagem e leia a fórmula. A ideia certa é contar as datas que estão entre hoje e daqui a 7 dias, algo como <code>=CONT.SES(C:C;"&gt;="&amp;HOJE();C:C;"&lt;="&amp;HOJE()+7)</code>. Os nomes podem aparecer em inglês, como COUNTIFS e TODAY, e a conta é a mesma.</li>
+      <li>Anote o número que aparece. Com os três clientes do pedido, devem ser 2 prazos na semana: Cliente A e Cliente B.</li>
+      <li>Mude a data do Cliente C, que vence daqui a 10 dias, para amanhã.</li>
+      <li>A contagem precisa subir junto. Se não subir, você pegou o erro antes dele pegar você. Peça ao Claude para explicar a fórmula e corrigir, e repita o teste.</li>
+    </ol>
+  </section>
+  <section class="passo" aria-labelledby="sheets-passo4">
+    <h3 id="sheets-passo4"><span class="passo-numero" aria-hidden="true">4</span>Exporte e confira fora do Claude</h3>
+    <p>Exporte a planilha em .xlsx ou CSV e abra no Excel ou no Google Planilhas. Se a contagem bater lá também, a fórmula está fazendo o que promete. A exportação em PDF ainda não existe.</p>
+  </section>
+  <section class="passo" aria-labelledby="sheets-passo5">
+    <h3 id="sheets-passo5"><span class="passo-numero" aria-hidden="true">5</span>Só depois use dados reais</h3>
+    <ol>
+      <li>Comece sem processo sigiloso e sem documento de cliente. Coloque só o necessário para controlar a data.</li>
+      <li>A planilha nasce privada. Antes de compartilhar, confira quem vai receber e com qual acesso.</li>
+      <li>Quem tem acesso para editar mexe nas mesmas células que você e pode até pedir ajuda ao próprio Claude dentro da planilha.</li>
+      <li>No compartilhamento por link, a planilha só abre para quem está com conta no Claude, e essa pessoa só consegue ver.</li>
+    </ol>
+  </section>
+  <h3>Para usar em casa</h3>
+  <p>Troque prazo por conta: aluguel, mercado, escola e cartão, com vencimento e valor. O mesmo teste vale. Mude um vencimento para amanhã e veja se o total da semana muda.</p>
+  <h3>Limites honestos</h3>
+  <ul>
+    <li><b>Não calcula prazo processual.</b> A planilha mostra datas que você já contou. O CPC conta prazo em dias úteis (art. 219), e a fórmula do exemplo conta dias corridos até a data limite. Feriado, suspensão e intimação continuam com você e com o sistema do tribunal.</li>
+    <li><b>Não substitui o controle oficial do escritório.</b> Use como painel de apoio, não como única fonte.</li>
+    <li><b>Fórmula bonita não é fórmula certa.</b> Por isso o teste de desconfiança vem antes de qualquer uso real.</li>
+    <li><b>Ainda chegando.</b> A liberação é em etapas, e macros, VBA e exportação em PDF não existem por enquanto.</li>
+  </ul>
+  <div class="guia-avatar ok">
+    <img src="../assets/thiago-joinha.webp" alt="Thiago sorrindo e fazendo joinha" width="1376" height="1824">
+    <div>
+      <p><b>Deu certo se</b> você mudou a data do Cliente C para amanhã e viu a contagem da semana subir, e sabe explicar em uma frase o que a fórmula conta.</p>
+    </div>
+  </div>
+  <h3>E se travar?</h3>
+  <ul>
+    <li><b>Não aparece planilha nenhuma.</b> O recurso ainda não chegou na sua conta. Tente de novo em alguns dias. Em conta de empresa, confirme com o administrador se ele não está desligado.</li>
+    <li><b>A célula mostra erro.</b> Selecione a célula e use a opção de corrigir com o Claude, ou peça na conversa: "Explique e corrija a fórmula da contagem".</li>
+    <li><b>A contagem não muda quando a data muda.</b> Quase sempre a coluna está com texto no lugar de data. Volte ao passo 2.</li>
+  </ul>
+  <h3>Fontes</h3>
+  <ul>
+    <li><a href="https://support.claude.com/pt/articles/18324300-comece-com-claude-sheets" rel="noopener">Central de ajuda do Claude, Comece com o Claude Sheets</a></li>
+    <li><a href="https://claude.com/changelog" rel="noopener">Notas de versão do Claude, 17/12/2026</a></li>
+    <li><a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm" rel="noopener">Código de Processo Civil, art. 219</a></li>
+  </ul>
+  </section>
   <section id="freefall-voz" aria-labelledby="freefall-voz-titulo">
   <h2 id="freefall-voz-titulo">Você fala, a IA clica: Freefall com trava de segurança</h2>
   <p class="meta">Post do @paitechbr de 17/12/2026. As telas do Reel são ilustrativas. Não testamos o Freefall em um Mac nesta produção, então siga a fonte oficial e comece pelo modo de teste.</p>
