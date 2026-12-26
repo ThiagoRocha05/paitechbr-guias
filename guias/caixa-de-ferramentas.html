@@ -20,10 +20,11 @@
 <nav class="breadcrumb" aria-label="Você está aqui"><a href="../index.html">← Todos os guias</a></nav>
 <main id="conteudo">
   <h1>Caixa de Ferramentas: <em>IA que trabalha do seu jeito</em></h1>
-  <p class="meta">Guias da série Caixa de Ferramentas do @paitechbr. Cada post vira uma seção desta página. Atualizado em 22/12/2026, com fontes oficiais da Anthropic, da Meta, do Freefall e da OpenAI.</p>
+  <p class="meta">Guias da série Caixa de Ferramentas do @paitechbr. Cada post vira uma seção desta página. Atualizado em 26/12/2026, com fontes oficiais da Anthropic, da Meta, do Freefall e da OpenAI.</p>
   <div class="tl">
     <p><b>Nesta página</b></p>
     <ul>
+      <li><a href="#manual-escritorio-recesso">Manual do escritório para a IA no recesso, em 3 partes no Claude</a> (post de 26/12)</li>
       <li><a href="#opus-56-juridico">Claude Opus 5.6 para conferir documento jurídico</a> (post de 22/12)</li>
       <li><a href="#muse-sem-medo">Muse sem medo: instalar, usar e travar seus dados</a> (post de 19/12)</li>
       <li><a href="#claude-sheets-gratis">Planilha grátis no Claude: prazo em português, fórmula visível</a> (post de 18/12)</li>
@@ -33,6 +34,61 @@
       <li><a href="#habilidades-para-advogado">4 Habilidades prontas para advogado</a> (post de 18/12)</li>
     </ul>
   </div>
+  <section id="manual-escritorio-recesso" aria-labelledby="manual-escritorio-recesso-titulo">
+  <h2 id="manual-escritorio-recesso-titulo">Manual do escritório para a IA no recesso, em 3 partes no Claude</h2>
+  <p class="meta">Post do @paitechbr de 26/12/2026. Episódio 1. Informações conferidas em 26/12/2026 nas fontes oficiais listadas no fim desta seção.</p>
+  <div class="resumo">
+    <h3>Resumo: o que você vai conseguir</h3>
+    <p>Parar de começar do zero em cada conversa nova com a IA. Você monta uma vez, no recesso, um manual curto do seu jeito de trabalhar, salva em documento seu e cola no começo de cada conversa nova. O manual ajuda a IA a partir do seu jeito, mas não guarda segredo sozinho, não decide por você e não substitui a sua revisão.</p>
+    <ul>
+      <li><b>Tempo:</b> cerca de 20 minutos respondendo com calma.</li>
+      <li><b>Nível:</b> fácil, sem programar.</li>
+      <li><b>Você vai precisar de:</b> conta no Claude e um lugar seu para salvar o documento, como Word ou Drive.</li>
+      <li><b>Custo, dito cedo:</b> Claude gratuito basta para montar, com limite de uso. Pro é pago e não é exigido.</li>
+    </ul>
+  </div>
+  <h3>O fato e a fonte</h3>
+  <p>Prazo processual fica suspenso de 20 de dezembro a 20 de janeiro, inclusive, pelo art. 220 do CPC. O prazo não volta no dia 20, a contagem recomeça depois. Medida urgente e plantão seguem regras próprias, e cada tribunal e ramo tem atos e calendário próprios no recesso. Confira o ato do seu tribunal antes de contar com qualquer data.</p>
+  <p>Fonte: CPC, art. 220.</p>
+  <h3>Os 3 blocos do manual</h3>
+  <ol>
+    <li><b>Como você escreve:</b> tom, tamanho, estrutura da peça e fecho padrão. Use 2 ou 3 trechos inventados por você, sem fato de caso real e sem dado de cliente.</li>
+    <li><b>Como você trabalha:</b> a rotina que a IA deve seguir em toda tarefa, como fatos, depois provas, depois teses, uma etapa de cada vez e perguntar quando faltar dado em vez de inventar.</li>
+    <li><b>Sua revisão:</b> o que sempre conferir, como prazo, fonte, nome e número; conferir a fonte na origem oficial antes de citar; o que nunca sai sem você ler; e quando a IA deve parar e devolver a decisão para você.</li>
+  </ol>
+  <h3>Passo a passo</h3>
+  <ol>
+    <li>Abra o Claude e cole o prompt entrevistador abaixo.</li>
+    <li>Responda uma pergunta por vez, com exemplos fictícios ou anonimizados. Dado sensível, como nome, CPF e segredo do caso, fica de fora.</li>
+    <li>Quando terminar de responder, diga terminei e peça o manual em tópicos, nos 3 blocos.</li>
+    <li>Revise, corte exagero e salve onde você guarda documentos, como Word, Drive ou bloco de notas.</li>
+    <li>Em cada conversa nova, cole o manual antes do pedido e peça que a IA confirme as travas antes de redigir. Se ela desviar do manual, corrija na hora e ajuste o documento.</li>
+  </ol>
+  <h3>Prompt pronto para copiar</h3>
+  <pre><code>Atue como meu entrevistador. Faça uma pergunta por vez, espere minha resposta e não invente nada sobre mim. Monte meu manual de trabalho em 3 blocos: escrita, rotina e revisão. Inclua travas de fonte, sigilo e revisão: conferir a fonte na origem oficial antes de citar, dado sensível fica de fora e nada sai sem eu ler. Só entregue o manual em tópicos quando eu disser: terminei.</code></pre>
+  <h3>Cuidados</h3>
+  <ul>
+    <li>Sigilo profissional e dado pessoal pedem critério antes de qualquer colagem.</li>
+    <li>Fonte citada se confere na origem oficial.</li>
+    <li>Revisão humana continua obrigatória antes de usar qualquer texto.</li>
+    <li>Nenhum manual faz a IA acertar sempre, ele reduz retrabalho e ajuda a pegar erro antes.</li>
+  </ul>
+  <div class="guia-avatar ok">
+    <img src="../assets/thiago-joinha.webp" alt="Thiago sorrindo e fazendo joinha" width="1376" height="1824">
+    <div>
+      <p><b>Deu certo se</b> o manual cabe em tópicos curtos nos 3 blocos, não tem dado de cliente, você revisou e salvou no seu documento, e numa conversa nova a IA confirma as travas antes de redigir.</p>
+    </div>
+  </div>
+  <h3>Código JENV32</h3>
+  <p>Coloque o código JENV32 no Muse nas primeiras 48 horas para ganhar tokens para testar.</p>
+  <h3>Fontes oficiais</h3>
+  <ul>
+    <li>CPC, art. 220, suspensão de prazos no recesso.</li>
+    <li><a href="https://www.cnj.jus.br/avanco-do-uso-de-inteligencia-artificial-orienta-novas-acoes-do-judiciario/" rel="noopener">CNJ, 17/12/2026: avanço do uso de inteligência artificial orienta novas ações do Judiciário</a></li>
+    <li><a href="https://support.claude.com/en/articles/8325606-what-is-the-pro-plan" rel="noopener">Claude Help, atualizado em 18/12/2026: o que é o plano Pro</a></li>
+  </ul>
+</section>
+
   <section id="opus-56-juridico" aria-labelledby="opus-56-juridico-titulo">
   <h2 id="opus-56-juridico-titulo">Claude Opus 5.6 para conferir documento jurídico</h2>
   <p class="meta">Post do @paitechbr de 22/12/2026. As telas do Reel são ilustração com dados fictícios. Informações conferidas em 22/12/2026 na página oficial da Anthropic.</p>
