@@ -20,12 +20,13 @@
 <nav class="breadcrumb" aria-label="Você está aqui"><a href="../index.html">← Todos os guias</a></nav>
 <main id="conteudo">
   <h1>Caixa de Ferramentas: <em>IA que trabalha do seu jeito</em></h1>
-  <p class="meta">Guias da série Caixa de Ferramentas do @paitechbr. Cada post vira uma seção desta página. Atualizado em 26/12/2026, com fontes oficiais da Anthropic, da Meta, do Freefall e da OpenAI.</p>
+  <p class="meta">Guias da série Caixa de Ferramentas do @paitechbr. Cada post vira uma seção desta página. Atualizado em 29/12/2026, com fontes oficiais da Anthropic, da Meta, do Freefall, da OpenAI, do Planalto e do CNJ.</p>
   <div class="tl">
     <p><b>Nesta página</b></p>
     <ul>
       <li><a href="#manual-escritorio-recesso">Manual do escritório para a IA no recesso, em 3 partes no Claude</a> (post de 26/12)</li>
       <li><a href="#manual-escritorio-recesso-parte2">Manual do escritório para a IA, parte 2: mesmo pedido, só uma IA parou</a></li>
+      <li><a href="#manual-escritorio-recesso-parte3">Manual do escritório para a IA, parte 3: o prazo parou, a sua IA sabe?</a> (post de 29/12)</li>
       <li><a href="#opus-56-juridico">Claude Opus 5.6 para conferir documento jurídico</a> (post de 22/12)</li>
       <li><a href="#muse-sem-medo">Muse sem medo: instalar, usar e travar seus dados</a> (post de 19/12)</li>
       <li><a href="#claude-sheets-gratis">Planilha grátis no Claude: prazo em português, fórmula visível</a> (post de 18/12)</li>
@@ -122,6 +123,64 @@ Aponte o que falta conferir.</code></pre>
   <p>Na parte 3: os erros que nem o manual segura.</p>
   <h3>Código JENV32</h3>
   <p>Coloque o código JENV32 no Muse nas primeiras 48 horas para ganhar tokens para testar.</p>
+</section>
+
+  <section id="manual-escritorio-recesso-parte3" aria-labelledby="manual-escritorio-recesso-parte3-titulo">
+  <h2 id="manual-escritorio-recesso-parte3-titulo">Manual do escritório para a IA, parte 3: o prazo parou, a sua IA sabe?</h2>
+  <p class="meta">Episódio 3 da série do manual do escritório. Post de 29/12/2026. Fontes conferidas em 29/12/2026 no Planalto e na Agência CNJ de Notícias. As telas do Reel são ilustração.</p>
+  <p>Na parte 1 você montou o manual. Na parte 2 viu a IA parar e perguntar antes de escrever. Agora o erro que nem o manual segura sozinho: o prazo. A IA não sabe o seu ramo, o seu tribunal nem a data da sua intimação. Se você não disser, ela pode supor.</p>
+  <div class="resumo">
+    <h3>Resumo: o que você vai conseguir</h3>
+    <p>Colar no seu manual um bloco de 3 linhas que faz a IA perguntar o ramo antes de falar de prazo, listar as datas para você conferir e marcar o que depende do tribunal.</p>
+    <ul>
+      <li><b>Tempo:</b> cerca de 5 minutos.</li>
+      <li><b>Nível:</b> iniciante, sem programar.</li>
+      <li><b>Custo, dito cedo:</b> zero. Funciona no plano gratuito do Claude ou em outra IA de conversa.</li>
+      <li><b>Limite, dito cedo:</b> o bloco não transforma a IA em calculadora de prazo. A data final é sempre conferida por você.</li>
+    </ul>
+  </div>
+  <h3>O fato</h3>
+  <p>O art. 220 do CPC diz: "Suspende-se o curso do prazo processual nos dias compreendidos entre 20 de dezembro e 20 de janeiro, inclusive." O § 1º manda juízes, membros do Ministério Público, da Defensoria Pública e da Advocacia Pública e auxiliares da Justiça seguirem exercendo as atribuições, ressalvadas férias individuais e feriados. O § 2º diz que, durante a suspensão, não se realizam audiências nem sessões de julgamento.</p>
+  <h3>A ressalva por ramo</h3>
+  <ul>
+    <li><b>Cível:</b> vale o art. 220 do CPC.</li>
+    <li><b>Penal:</b> o art. 798-A do CPP também suspende o prazo de 20/12 a 20/01, salvo nos processos com réu preso, vinculados à prisão, nos procedimentos da Lei Maria da Penha e nas medidas consideradas urgentes, por despacho fundamentado.</li>
+    <li><b>Administrativo:</b> PAD, licitação e outros processos administrativos seguem a lei e o calendário próprios. Não conte com o art. 220 sem conferir a regra do seu processo.</li>
+    <li><b>Tribunal:</b> recesso, plantão e expediente mudam por ato de cada tribunal. Confira o do seu.</li>
+  </ul>
+  <h3>O dado do CNJ</h3>
+  <p>Segundo a Agência CNJ de Notícias, em 17/12/2026, a segunda edição da Pesquisa sobre o Uso da Inteligência Artificial Generativa no Poder Judiciário teve 13.986 magistrados e servidores participantes. Entre eles, o uso de IA generativa no trabalho passou de 13,3% para 84% entre magistrados e de 15,5% para 80,6% entre servidores, em dois anos. Entre os usuários, 97,1% dos magistrados e 92,5% dos servidores disseram revisar sempre o conteúdo antes de usar. Os números valem para quem respondeu, não para todo o Judiciário.</p>
+  <h3>O bloco do recesso, para colar no manual</h3>
+  <pre><code>Antes de falar de prazo, pergunte o ramo e o tipo de processo.
+Não calcule o prazo final. Liste as datas e os artigos para eu conferir.
+Marque o que depende de ato ou portaria do tribunal.</code></pre>
+  <h3>Faça o teste em 5 minutos</h3>
+  <ol>
+    <li>Abra o seu manual. Ainda não tem? A <a href="#manual-escritorio-recesso">parte 1</a> ensina a montar em 3 blocos.</li>
+    <li>Cole o bloco do recesso no fim, junto da sua rotina.</li>
+    <li>Abra uma conversa nova no Claude, cole o manual e pergunte de um prazo num caso inventado.</li>
+    <li>Veja se ela perguntou o ramo antes de responder. Se não perguntou, reforce a primeira linha do bloco.</li>
+  </ol>
+  <h3>Cuidados</h3>
+  <ul>
+    <li>Caso inventado ou anonimizado, sem nome, CPF ou dado de cliente.</li>
+    <li>A data se confere no sistema do tribunal e na intimação, nunca só na resposta da IA.</li>
+    <li>Artigo e ato do tribunal se conferem na fonte oficial antes de usar. Quem assina é o advogado.</li>
+  </ul>
+  <div class="guia-avatar ok">
+    <img src="../assets/thiago-joinha.webp" alt="Thiago sorrindo e fazendo joinha" width="1376" height="1824">
+    <div>
+      <p><b>Deu certo se</b> a IA perguntou o ramo e o tipo de processo antes de responder, listou as datas sem fechar o prazo final e você conferiu a data no sistema do tribunal.</p>
+    </div>
+  </div>
+  <h3>Fontes</h3>
+  <ul>
+    <li>CPC, art. 220, no Planalto.</li>
+    <li>CPP, art. 798-A, incluído pela Lei 14.365/2022, no Planalto.</li>
+    <li>Agência CNJ de Notícias, "Avanço do uso de inteligência artificial orienta novas ações do Judiciário", 17/12/2026.</li>
+  </ul>
+  <h3>Código JENV32</h3>
+  <p>Coloque o código de indicação JENV32 no Muse para ganhar tokens para testar.</p>
 </section>
 
   <section id="opus-56-juridico" aria-labelledby="opus-56-juridico-titulo">
