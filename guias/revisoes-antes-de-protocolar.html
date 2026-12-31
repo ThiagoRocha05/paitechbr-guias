@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4 revisões antes de protocolar | Guias do Pai Tech BR</title>
+<meta name="description" content="Quatro prompts para conferir uma peça antes do protocolo: pedidos, datas e valores, documentos e citações.">
+<meta property="og:title" content="4 revisões antes de protocolar">
+<meta property="og:description" content="Quatro prompts para conferir uma peça antes do protocolo: pedidos, datas e valores, documentos e citações.">
+<meta property="og:image" content="../assets/logo.png">
+<link rel="icon" href="../assets/logo.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="site">
+  <img class="logo" src="../assets/logo.png" alt="Logo do Pai Tech BR">
+  <div><b>@paitechbr</b><span>Pai Tech BR · IA e Direito</span></div>
+</header>
+<nav class="breadcrumb" aria-label="Você está aqui"><a href="../index.html">← Todos os guias</a></nav>
+<main id="conteudo">
+  <h1><em>4 revisões</em> antes de protocolar</h1>
+  <p>São quatro prompts, um para cada tipo de erro. O Claude aponta o trecho suspeito, você confere e corrige na sua peça.</p>
+  <section class="resumo" aria-labelledby="resumo-titulo">
+    <h2 id="resumo-titulo">Antes de começar</h2>
+    <ul>
+      <li><b>Você vai precisar de:</b> uma conta no Claude, a peça em texto e a lista de anexos.</li>
+      <li><b>Custo:</b> zero na conta gratuita, que tem limite de uso.</li>
+      <li><b>Primeiro teste:</b> use uma peça antiga, já protocolada e anonimizada.</li>
+    </ul>
+  </section>
+  <div class="alert">
+    <p><b>Tire os dados antes de colar.</b> Troque nomes por Autor e Ré. Apague CPF, endereço, número do processo e tudo que identifique cliente ou parte. Datas e valores podem ficar, se não identificarem ninguém.</p>
+    <p>Peça em segredo de justiça, não cole. Se o escritório tem regra sobre IA, ela vale primeiro.</p>
+  </div>
+  <h2>Como rodar</h2>
+  <ol>
+    <li>Abra uma conversa nova no Claude para cada revisão.</li>
+    <li>Cole o prompt. Embaixo, cole a peça anonimizada e a lista de anexos.</li>
+    <li>Leia cada achado com o documento original aberto. Achado sem trecho copiado, descarte.</li>
+    <li>Corrija na sua peça, não na resposta da IA.</li>
+  </ol>
+  <h2>Os 4 prompts</h2>
+  <section class="passo" id="revisao-1" aria-labelledby="r1">
+    <h2 id="r1"><span class="passo-numero" aria-hidden="true">1</span>Fatos contra pedidos</h2>
+    <pre style="word-break:normal;overflow-wrap:anywhere"><code style="word-break:normal">Liste cada pedido da peça abaixo. Para cada um, copie o trecho com o fato e o trecho com a prova que o sustentam. Marque o pedido sem fato ou sem prova no texto. Se todos tiverem, diga isso. Não reescreva a peça.</code></pre>
+    <p><b>Na peça fictícia de exemplo:</b> Lucros cessantes de R$ 1.800: pedido sem fato e sem prova no texto.</p>
+    <p>Pedido sem fato pode ser esquecimento na narrativa ou pedido que sobrou de um modelo antigo. Volte à peça e decida qual é o caso.</p>
+  </section>
+
+  <section class="passo" id="revisao-2" aria-labelledby="r2">
+    <h2 id="r2"><span class="passo-numero" aria-hidden="true">2</span>Datas, prazos e valores</h2>
+    <pre style="word-break:normal;overflow-wrap:anywhere"><code style="word-break:normal">Liste todas as datas, prazos e valores da peça abaixo. Mostre lado a lado os trechos que se contradizem. Some os pedidos, mostre a conta e compare com o valor da causa. Se não houver divergência, diga isso. Não corrija nada.</code></pre>
+    <p><b>Na peça fictícia de exemplo:</b> Compra em 10/03 num trecho e 12/03 em outro. Pedidos somam R$ 13.000, valor da causa diz R$ 15.000.</p>
+    <p>O valor da causa nem sempre é a soma simples dos pedidos. O art. 292 do CPC traz a regra de cada caso. Refaça a conta na calculadora.</p>
+  </section>
+
+  <section class="passo" id="revisao-3" aria-labelledby="r3">
+    <h2 id="r3"><span class="passo-numero" aria-hidden="true">3</span>Documentos citados</h2>
+    <pre style="word-break:normal;overflow-wrap:anywhere"><code style="word-break:normal">Compare os documentos citados na peça com a lista de anexos colada no fim. Marque o citado que não está na lista e o anexado que a peça não menciona. Se tudo bater, diga isso.</code></pre>
+    <p><b>Na peça fictícia de exemplo:</b> Laudo técnico, citado como doc. 3, não está na lista de anexos.</p>
+    <p>O Claude só vê o que você colou. Sem a lista de anexos no fim do texto, ele não tem como saber o que foi juntado.</p>
+  </section>
+
+  <section class="passo" id="revisao-4" aria-labelledby="r4">
+    <h2 id="r4"><span class="passo-numero" aria-hidden="true">4</span>Citações</h2>
+    <pre style="word-break:normal;overflow-wrap:anywhere"><code style="word-break:normal">Liste cada lei, artigo, súmula e julgado citado na peça, com o trecho onde aparece e a tese que sustenta. Marque todos como NÃO VERIFICADO. Não complete ementa, número nem data.</code></pre>
+    <p><b>Na peça fictícia de exemplo:</b> Art. 18 do CDC e um REsp: os dois como NÃO VERIFICADO, para você abrir na fonte oficial.</p>
+    <p>Abra a lei no Planalto e o julgado no site do tribunal. Só tire a marca de NÃO VERIFICADO depois de ler o original.</p>
+  </section>
+
+  <h2>O que a IA não faz por você</h2>
+  <p>O Claude pode inventar citação, errar uma soma e deixar passar um erro. Resposta sem achado não aprova a peça. Quem protocola e responde é o advogado.</p>
+  <p>O mesmo roteiro pode ser testado em outra IA. O resultado pode ser diferente.</p>
+  <h2>Fontes</h2>
+  <ul>
+    <li><a href="https://support.claude.com/en/articles/8241126-upload-files-to-claude" rel="noopener">Ajuda do Claude, envio de arquivos</a></li>
+    <li>Código de Processo Civil, Lei 13.105/2015, arts. 220 (suspensão de prazos) e 292 (valor da causa)</li>
+  </ul>
+</main>
+<footer>Pai Tech BR (@paitechbr). Conteúdo informativo e independente, produzido a título pessoal. Não substitui orientação profissional.</footer>
+</body>
+</html>
